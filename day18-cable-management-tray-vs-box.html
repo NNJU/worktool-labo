@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デスクのケーブル整理：トレー型 vs ボックス型、選ぶときの3点｜ワークツール試し隊</title>
+<meta name="description" content="サンワダイレクトのケーブルトレー 200-CT010とケーブルボックス 200-CB099の仕様を楽天商品ページで確認。置き場所・スイッチの操作頻度・熱とホコリの3点で、トレー型とボックス型の向き不向きを比べた。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td .num{color:#0284c7;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:14px 28px;text-decoration:none;margin:6px 0 14px;box-shadow:0 10px 22px rgba(249,115,22,.35)}
+  .afflink:hover{opacity:.92}
+  .product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+    border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+  .product-fig svg{display:block;width:100%;height:auto}
+  .product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第18弾</span>
+    <h1>デスクのケーブル整理：トレー型 vs ボックス型、選ぶときの3点</h1>
+    <p class="meta">第18弾 / デスクガジェット / 検証日：2026-11-30 #PR</p>
+
+    <p class="notice"><b>#PR 開示：</b>この記事には楽天アフィリエイトリンクが含まれています。リンク先で購入があった場合、当メディアに報酬が発生することがあります。商品の仕様は楽天商品ページの公開情報で確認しています（2026-11-30）。手元に現物はなく、試用レビューではありません。価格は変動するため断定しません。今回の確認では価格表示を取得できなかったため、記事では参考価格を載せていません。リンク先の表示価格をご確認ください。</p>
+
+    <figure class="product-fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="ケーブルトレーとケーブルボックスの仕組みのイメージ図">
+        <rect x="40" y="30" width="250" height="18" rx="6" fill="#94a3b8"/>
+        <rect x="60" y="48" width="210" height="90" rx="10" fill="none" stroke="#0284c7" stroke-width="5"/>
+        <path d="M80 138v30M120 138v44M160 138v26M200 138v40M240 138v32" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        <rect x="60" y="48" width="210" height="14" rx="7" fill="#bae6fd"/>
+        <text x="165" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">トレー型：机の下に吊るす</text>
+        <rect x="370" y="80" width="230" height="110" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="5"/>
+        <rect x="370" y="80" width="230" height="26" rx="12" fill="#7dd3fc"/>
+        <path d="M400 190v-30M440 190v-44M480 190v-26M520 190v-40" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+        <rect x="520" y="106" width="60" height="26" rx="6" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+        <text x="485" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">ボックス型：箱にしまって蓋をする</text>
+        <text x="320" y="285" text-anchor="middle" font-size="14" font-weight="bold" fill="#17334d" font-family="sans-serif">「ケーブルが机から消える」＝机の下・箱の中に隠すこと（イメージ）</text>
+      </svg>
+      <figcaption>イラスト（イメージ）：左がトレー型、右がボックス型。実際の商品（サンワダイレクト 200-CT010／200-CB099）の写真ではありません。</figcaption>
+    </figure>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：机の下を掃除しやすくしたいならトレー型、見た目をすっきり隠したいならボックス型。</b>どちらも「机の上からケーブルを消す」道具ですが、消し方が違います。トレーはタップとケーブルを机の下に持ち上げて、床に垂らさないようにするもの。ボックスはタップごと箱にしまって、蓋で目隠しするもの。<b>決め手は「どこに置くか」と「スイッチを触る頻度」です。</b>この2つが決まれば、型は自然に決まります。</p>
+    </div>
+
+    <h2>比べた2つの商品</h2>
+    <p>同じメーカー（サンワダイレクト）の、トレー型とボックス型を1つずつ取り上げました。仕様は楽天商品ページの公開情報で確認しています（2026-11-30）。</p>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
+      <tr><th>比べる点</th><th>トレー型 200-CT010</th><th>ボックス型 200-CB099</th></tr>
+      <tr><td><b>形</b></td><td>ワイヤータイプのトレー。クランプで天板裏に挟んで吊るす</td><td>箱型。タップを箱にしまい、上蓋で目隠しする</td></tr>
+      <tr><td><b>サイズ</b></td><td>約W42×D11.8×H18.2cm</td><td>約W35×D15×H16.5cm</td></tr>
+      <tr><td><b>重さ</b></td><td>約710g</td><td>約844g</td></tr>
+      <tr><td><b>材質</b></td><td>スチール</td><td>ABS樹脂（難燃性規格UL94 V-0）</td></tr>
+      <tr><td><b>収納の目安</b></td><td>総耐荷重2kgまで</td><td>幅35cmの箱にタップ＋ケーブルをまとめて収納</td></tr>
+      <tr><td><b>取り付け・設置</b></td><td>クランプ式。対応天板厚0.5〜4.5cm。お客様組立式</td><td>机の上・床・テレビ台に置く。工具不要で組み立て可</td></tr>
+      <tr><td><b>タップへのアクセス</b></td><td>下から手を入れて操作する形</td><td>開閉式の上蓋を開ければ、収納したままスイッチ操作ができる</td></tr>
+      <tr><td><b>配線口</b></td><td>ワイヤーの隙間から出す形（特定の口はない）</td><td>3カ所（左右側面と上部）。設置場所に合わせて引き出せる</td></tr>
+      <tr><td><b>熱への配慮</b></td><td>ワイヤーで風通しがよく、ホコリが溜まりにくい構造</td><td>底面に放熱用スリットあり。ただし熱がこもらないわけではない</td></tr>
+      <tr><td><b>カラー</b></td><td>ブラック・ホワイトの2色</td><td>ブラック・グレー・ホワイトの3色</td></tr>
+      <tr><td><b>保証期間</b></td><td>初期不良のみ</td><td>初期不良のみ</td></tr>
+    </table>
+    </div>
+    <p>ボックス型の200-CB099は、2026年11月18日に発売された新製品です。商品ページには、Nintendo SwitchやSwitch 2の本体・電源アダプタの収納にも対応すると記載があります。この記事の主眼はデスクのケーブル整理なので、ゲーム機の収納についてはここまでとします。</p>
+
+    <h2>選ぶときの3点</h2>
+    <h3>1. 置き場所：吊るすか、置くか</h3>
+    <p>トレー型は天板の裏に吊るすものなので、机の下に空間があることが前提です。机の下を掃除機で掃除したい人、床にケーブルを垂らしたくない人に向いています。ボックス型は机の上・床・テレビ台に置くものなので、机の下に吊るす場所がなくても使えます。デスク周りだけでなく、テレビ裏の配線隠しにも使える、と商品ページに記載があります。</p>
+    <h3>2. スイッチを触る頻度：蓋を開けるか、下から手を入れるか</h3>
+    <p>電源タップのスイッチをこまめに切る人、ケーブルを抜き差しすることが多い人は、ボックス型のほうが扱いやすいはずです。上蓋を開ければ、収納したままスイッチに手が届きます。トレー型は下から手を入れて操作する形になるので、スイッチを毎日触る使い方だと手間に感じる可能性があります。逆に、スイッチをほとんど触らない使い方なら、トレー型でも困りません。</p>
+    <h3>3. 熱とホコリ：隠す強さと、こもりやすさのトレードオフ</h3>
+    <p>トレー型はワイヤー製で風通しがよく、ホコリが溜まりにくいのが強みです。目隠しの力はボックス型ほど強くありません。ボックス型は蓋と箱でしっかり隠せる分、内部に熱がこもらないかが気になるところです。200-CB099は底面に放熱用スリットがあり、素材も難燃性規格UL94 V-0に適合したABS樹脂を使っています。ただし商品ページにも「発熱や火災の危険を完全に防ぐものではありません」と記載があります。発熱の大きい電源アダプタをぎゅうぎゅうに詰め込む使い方は避け、余裕を持って収納するのが無難です。</p>
+
+    <h2>買う前に測る3つ</h2>
+    <ul>
+      <li><b>天板の厚み（トレー型の場合）：</b>200-CT010のクランプは天板厚0.5〜4.5cmまで対応。自分の机の天板がこの範囲に入るか、買う前に測ってください。範囲外だと取り付けられません。</li>
+      <li><b>タップの大きさ：</b>トレーは幅42cm・耐荷重2kgまで、ボックスは幅35cmの箱です。使っている電源タップの横幅と、収納したいケーブルの量が入るかを確認してください。タップが大きすぎると、どちらも入りません。</li>
+      <li><b>置く場所の奥行き：</b>トレーは奥行き11.8cm・高さ18.2cm、ボックスは奥行き15cm・高さ16.5cmです。机の下や机の上に、その分のスペースがあるかを確認してください。</li>
+    </ul>
+
+    <h2>トレー型の商品リンク</h2>
+    <p>この記事で紹介したトレー型の商品です。ボックス型は比較対象として仕様のみ紹介しています。</p>
+    <a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-ct010%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で サンワダイレクト ケーブルトレー 200-CT010（クランプ式・42cm）を見る（サンワダイレクト楽天市場店）</a>
+    <p>ボックス型の200-CB099は、楽天商品ページで仕様を確認しています（2026-11-30）。リンクはこの記事には貼っていません。</p>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>机の下を掃除しやすくしたいならトレー型、見た目をすっきり隠したいならボックス型。</b>スイッチをよく触るなら、蓋が開くボックス型のほうが扱いやすいはずです。<b>買う前に測るのは、天板の厚み・タップの大きさ・置く場所の奥行きの3つ。</b>この3つを測ってから選ぶと、取り付けられない・入らないという失敗がありません。</p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>試用レビューではありません：</b>手元に現物はなく、仕様は楽天商品ページの公開情報にもとづきます。組み立ての手間や実際の安定感、熱のこもり具合は測っていません。</li>
+      <li><b>価格は断定しません：</b>今回の確認（2026-11-30）では両商品とも価格表示を取得できなかったため、記事では参考価格を載せていません。購入時はリンク先の表示価格をご確認ください。ボックス型の2,436円（税抜）は、発売時のメーカー発表に記載の価格です。現在の販売価格ではありません。</li>
+      <li><b>「ケーブルが机から消える」について：</b>ケーブルが完全になくなるわけではなく、机の下・箱の中に隠れて見えなくなる、という意味です。</li>
+      <li><b>保証期間：</b>両製品とも保証期間は「初期不良のみ」と商品ページに記載があります。長期の保証はありません。</li>
+      <li><b>ボックス型の熱について：</b>放熱用スリットと難燃性素材の記載はありますが、発熱や火災の危険を完全に防ぐものではない、と商品ページに明記されています。発熱の大きい機器を詰め込む使い方は避けてください。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day15-monitor-stand-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">モニター台で机が2段になる：60cmと100cm、選ぶときの3つの分かれ目</a> — 机の上を広げる道具の選び方</li>
+        <li><a href="day2-monitor-arm-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">モニターアーム入門：ガススプリング式とポール式、失敗しない選び方</a> — 机の上を広げる、もう1つの方法</li>
+        <li><a href="day12-gan-charger-65w.html" style="color:#0284c7;font-weight:700;text-decoration:none">GaN充電器65Wは正義か：複数台充電の発熱・速度・ケーブル選び</a> — 整理するケーブルの本数を減らす考え方</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>

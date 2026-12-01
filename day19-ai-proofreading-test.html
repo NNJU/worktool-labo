@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い｜ワークツール試し隊</title>
+<meta name="description" content="同じビジネスメールの下書き（誤字1つ＋言い回しのクセ6点）をChatGPT（ゲスト利用）とClaudeに校正させた。誤字の発見は両方ともできたが、読みやすさの直し方に違いが出た。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td .num{color:#0284c7;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .quote{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .quote p:last-child{margin-bottom:0}
+  .product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+    border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+  .product-fig svg{display:block;width:100%;height:auto}
+  .product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第19弾</span>
+    <h1>AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い</h1>
+    <p class="meta">第19弾 / AIツール / 検証日：2026-12-01</p>
+
+    <p class="notice"><b>この記事について：</b>同じビジネスメールの下書き（約300字）に誤字1つと、言い回しのクセ6点を仕込んで、ChatGPT（ゲスト利用・ログインなし）とClaudeに同じ指示で校正させました。指示は「次の文章を校正してください。誤字脱字を直し、読みやすくしてください。直した箇所と理由も教えてください。」です。この記事にアフィリエイトリンクはありません。</p>
+
+    <figure class="product-fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="AI校正のイメージ図">
+        <rect x="40" y="50" width="240" height="150" rx="10" fill="#fff" stroke="#0284c7" stroke-width="5"/>
+        <path d="M60 80h200M60 105h200M60 130h140" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="230" cy="130" r="12" fill="none" stroke="#ef4444" stroke-width="5"/>
+        <path d="M222 122l16 16M238 122l-16 16" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+        <text x="160" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">校正前の下書き</text>
+        <path d="M290 125h50" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+        <path d="M330 115l12 10-12 10" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="360" y="50" width="240" height="150" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="5"/>
+        <path d="M380 80h200M380 105h200M380 130h160" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+        <path d="M380 155l10 10 20-20" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="480" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">校正後の文章</text>
+        <text x="320" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#17334d" font-family="sans-serif">同じ下書きを2つのAIに直させる（イメージ）</text>
+      </svg>
+      <figcaption>イラスト（イメージ）：AIの校正は、誤字の指摘と、言い回しの直しの2つに分かれる。今回のテストでは、この2つの直し方に違いが出た。</figcaption>
+    </figure>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：誤字の発見はどちらも使える。読みやすさまで直してほしいなら、Claudeのほうが一歩細かい。</b>仕込んだ7点のうち、ChatGPTは5点を指摘・修正し、Claudeは7点すべてを指摘・修正しました。違いが出たのは「読みやすさ」の直し方です。Claudeは文の区切りや助詞の繰り返しまで直しました。ChatGPTは丁寧さを残す方向で、敬語の重ねすぎと長文はそのままにしました。<b>どちらが良いかは、送る相手と求める丁寧さによります。</b></p>
+    </div>
+
+    <h2>校正させた原文</h2>
+    <p>ビジネスメールの下書きです。誤字1つと、言い回しのクセ6点を仕込んであります。どこが仕込みかは、下の答え合わせの表で説明します。</p>
+    <div class="quote">
+      <p>お世話になっております。先日お話しさせていただいた来月のイベントの準備状況について、ご連絡いたします。会場の手配につきましては、現在も調整中の段階であり、正式な決定には至っておりません。参加者の皆様には、来週中には詳細をお知らせできる見込ですので、今しばらくお待ちいただけますと幸いです。なお、当日配布する資料につきましては、担当者が現在作成をしている最中でございますので、完成次第、順次共有させていただく予定でおります。ご不明な点がございましたら、お気軽にお問い合わせくださいますようお願い申し上げます。</p>
+    </div>
+
+    <h2>答え合わせ：仕込んだ7点と、2つのAIの反応</h2>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+      <tr><th>仕込んだ点</th><th>ChatGPT（ゲスト利用）</th><th>Claude</th></tr>
+      <tr><td><b>1. 誤字「見込です」</b><br>「み」が抜けている</td><td><span class="num">修正した</span><br>「見込みです」に修正</td><td><span class="num">修正した</span><br>「見込みです」に修正</td></tr>
+      <tr><td><b>2. 二重敬語「お話しさせていただいた」</b></td><td><span class="num">修正した</span><br>「お話しした」に修正</td><td><span class="num">修正した</span><br>「お話しした」に修正</td></tr>
+      <tr><td><b>3. 冗長「調整中の段階であり」</b></td><td><span class="num">修正した</span><br>「調整中であり」に修正</td><td><span class="num">修正した</span><br>「調整中で」に修正</td></tr>
+      <tr><td><b>4. 不自然「作成をしている最中でございます」</b></td><td><span class="num">修正した</span><br>「作成を進めております」に修正</td><td><span class="num">修正した</span><br>「作成中です」に修正</td></tr>
+      <tr><td><b>5. 冗長「順次共有させていただく予定でおります」</b></td><td><span class="num">修正した</span><br>「予定です」に修正</td><td><span class="num">修正した</span><br>「順次共有させていただきます」に修正</td></tr>
+      <tr><td><b>6. 敬語の重ねすぎ「お問い合わせくださいますようお願い申し上げます」</b></td><td>修正しなかった<br>そのまま残った</td><td><span class="num">修正した</span><br>「お問い合わせください」に修正</td></tr>
+      <tr><td><b>7. 長文・「には」の繰り返し「参加者の皆様には、来週中には」</b><br>70字超の一文</td><td>修正しなかった<br>そのまま残った</td><td><span class="num">修正した</span><br>「来週中に」に直し、文を分ける提案あり</td></tr>
+      <tr><td><b>合計</b></td><td><b>5点／7点</b></td><td><b>7点／7点</b></td></tr>
+    </table>
+    </div>
+
+    <h2>ChatGPTの校正後の文章（全文）</h2>
+    <p>ChatGPTの回答は30秒以内に完了しました。ログインなしのゲスト利用で、入力欄がそのまま使えました。回答の末尾にはログイン誘導の文言がありましたが、回答の取得は妨げませんでした。</p>
+    <div class="quote">
+      <p>お世話になっております。</p>
+      <p>先日お話しした来月のイベントの準備状況について、ご連絡いたします。</p>
+      <p>会場の手配につきましては、現在も調整中であり、正式な決定には至っておりません。</p>
+      <p>参加者の皆様には、来週中には詳細をお知らせできる見込みですので、今しばらくお待ちいただけますと幸いです。</p>
+      <p>なお、当日配布する資料につきましては、担当者が現在作成を進めております。完成次第、順次共有させていただく予定です。</p>
+      <p>ご不明な点がございましたら、お気軽にお問い合わせくださいますようお願い申し上げます。</p>
+    </div>
+    <p>ChatGPTの総評は「元の文章も、丁寧でビジネスメールとして十分に通用する内容です。大きな誤字脱字はありませんでした。」でした。ただし、修正リストでは誤字（見込→見込み）を直しているため、まとめと修正内容がやや食い違っています。まとめをうのみにせず、修正リストまで見るのが大事です。なお、頼んでいないのに「Email／Subject：来月のイベントの準備状況について」というメールの件名を付け足していました。</p>
+
+    <h2>Claudeの校正後の文章（全文）</h2>
+    <div class="quote">
+      <p>お世話になっております。先日お話しした来月のイベントの準備状況について、ご連絡いたします。会場の手配につきましては、現在も調整中で、正式な決定には至っておりません。参加者の皆様には、来週中に詳細をお知らせできる見込みですので、今しばらくお待ちいただけますと幸いです。なお、当日配布する資料につきましては、担当者が現在作成中ですので、完成次第、順次共有させていただきます。ご不明な点がございましたら、お気軽にお問い合わせください。</p>
+    </div>
+    <p>Claudeは7点すべてを指摘・修正しました。誤字の修正に加え、「には」の繰り返しを避けて文を分け、文末の敬語の重ねすぎも削りました。構成や順番の提案はありませんでした。文末の敬語を削る提案は、ビジネス文書としてどこまで削るかが好みの分かれ目になります。</p>
+
+    <h2>違いが出た2点の読み方</h2>
+    <h3>1. 敬語の重ねすぎ：削るか、残すか</h3>
+    <p>「お問い合わせくださいますようお願い申し上げます」は、丁寧すぎて重たい言い回しです。Claudeは「お問い合わせください」まで削りました。ChatGPTはそのまま残しました。社外の目上の人に送るメールなら、ChatGPTの「残す」判断も間違いではありません。社内の連絡なら、Claudeの「削る」判断のほうが読みやすくなります。つまり、ここはAIの性能差というより、求める丁寧さの違いです。</p>
+    <h3>2. 長文と助詞の繰り返し：文を分けるか、分けないか</h3>
+    <p>「参加者の皆様には、来週中には詳細をお知らせできる見込みですので、今しばらくお待ちいただけますと幸いです。」は70字を超える一文で、「には」が2回出てきます。Claudeは「来週中に」に直し、文を分ける提案をしました。ChatGPTは直しませんでした。ただしChatGPTも、資料の一文は「作成を進めております。完成次第、〜」と二文に分けており、文を分ける発想自体は持っています。今回は、参加者の一文にその発想が及ばなかった、という結果です。</p>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>誤字の発見はどちらも使える。読みやすさまで直してほしいなら、Claudeのほうが一歩細かい。</b>丁寧さを残したいなら、ChatGPTの直し方もありです。<b>AIの校正を使うときは、直した文章をそのまま送らず、修正リストに目を通して、自分の判断で残す・削るを決めるのがコツです。</b>特に総評の「問題ありませんでした」というまとめは、修正リストと食い違うことがあるため、うのみにしないほうが安全です。</p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>検証の条件：</b>ChatGPTはゲスト利用（ログインなし）で、Claudeはセッション内での直接実行です。同じ文章・同じ指示で校正させました。所要時間はChatGPTが30秒以内、Claudeはセッション内実行のため精密な計測ではなく目安として扱います。</li>
+      <li><b>1回のテストの結果です：</b>同じ文章で1回ずつの比較であり、文章が変われば結果も変わる可能性があります。優劣の決着ではなく、「直し方の違い」として読んでください。</li>
+      <li><b>原文はテスト用に作ったものです：</b>実際のメールではありません。誤字とクセを意図的に仕込んだ文章です。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト：メール・要約・言い換えで使える／使えないの境界</a> — AIに文章を書かせるテスト</li>
+        <li><a href="day16-ai-make-table.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに表を作らせる：ChatGPTとClaude、合計と並べ替えの正確さを比べた</a> — 同じ2つのAIの比較テスト</li>
+        <li><a href="day9-search-ai-comparison.html" style="color:#0284c7;font-weight:700;text-decoration:none">検索AI比較：出典を示すAIと示さないAI、仕事で使うならどっちか</a> — AIの答えの確かめ方</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>

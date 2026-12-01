@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料PDFツール比較：結合・分割・圧縮で使えた／使えなかった例｜ワークツール試し隊</title>
+<meta name="description" content="同じ2ページPDF×2本で、ローカルツール（Poppler）、iLovePDF、Smallpdfの無料プランを試した。結合・分割・圧縮の制限と、回数制限・透かし・ファイルの行き先の落とし穴を比べた。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td .num{color:#0284c7;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .quote{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .quote p:last-child{margin-bottom:0}
+  .product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+    border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+  .product-fig svg{display:block;width:100%;height:auto}
+  .product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第17弾</span>
+    <h1>無料PDFツール比較：結合・分割・圧縮で使えた／使えなかった例</h1>
+    <p class="meta">第17弾 / 仕事効率化サービス / 検証日：2026-12-01</p>
+
+    <p class="notice"><b>この記事について：</b>同じ2ページのPDFを2本使って、ローカルツール・iLovePDF・Smallpdfの無料プランを実際に試しました。料金ページの制限は各社の公式ページで確認しています（2026-12-01）。この記事にアフィリエイトリンクはありません。</p>
+
+    <figure class="product-fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="PDFの結合・分割・圧縮のイメージ図">
+        <rect x="40" y="60" width="120" height="150" rx="10" fill="#fff" stroke="#0284c7" stroke-width="5"/>
+        <path d="M60 90h80M60 110h80M60 130h60" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+        <text x="100" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">PDF A（2ページ）</text>
+        <rect x="200" y="60" width="120" height="150" rx="10" fill="#fff" stroke="#0284c7" stroke-width="5"/>
+        <path d="M220 90h80M220 110h80M220 130h60" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+        <text x="260" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">PDF B（2ページ）</text>
+        <path d="M330 135h40" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+        <path d="M360 125l12 10-12 10" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="390" y="40" width="210" height="170" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="5"/>
+        <path d="M410 70h170M410 95h170M410 120h170M410 145h120" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+        <text x="495" y="250" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">結合後（4ページ）</text>
+        <text x="320" y="290" text-anchor="middle" font-size="14" font-weight="bold" fill="#17334d" font-family="sans-serif">2本のPDFを1本にまとめる（イメージ）</text>
+      </svg>
+      <figcaption>イラスト（イメージ）：PDFの結合は、複数のPDFを1本にまとめる操作。分割はその逆で、1本のPDFをページごとに分ける操作。</figcaption>
+    </figure>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：たまに使うならiLovePDF、毎日何回も使うならローカルツールか有料プラン、機密文書はローカルツールで。</b>無料プランの落とし穴は「できる・できない」ではなく「どこまで無料か」にあります。iLovePDFは結合25ファイル・合計100MBまでと無料枠が広く、今回のテストでは透かしも回数制限の警告も出ませんでした。Smallpdfは無料プランの「1日のダウンロード回数に制限あり」が具体的な回数なしで書かれており、使ってみるまで上限が分かりません。<b>決め手は「使う頻度」と「ファイルの中身」です。</b></p>
+    </div>
+
+    <h2>試した3つの方法</h2>
+    <p>同じテスト用PDFを2本（各2ページ・各867バイト）用意し、3つの方法で結合・分割を試しました。圧縮はローカルで道具がそろわなかったため、公式ページの制限のみ確認しています。</p>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:26%"><col style="width:24%"><col style="width:25%"><col style="width:25%"></colgroup>
+      <tr><th>比べる点</th><th>ローカルツール（Poppler）</th><th>iLovePDF（Web・無料）</th><th>Smallpdf（Web・無料）</th></tr>
+      <tr><td><b>結合の実測</b></td><td>2本→4ページ、0.011秒で完了</td><td>2本→4ページ、数秒で完了（ログインなし）</td><td>今回は操作の実測なし（公式ページの確認のみ）</td></tr>
+      <tr><td><b>分割の実測</b></td><td>4ページ→4ファイル、0.012秒で完了</td><td>公式ページでは1ファイル・100MBまで</td><td>公式ページでは「1日のダウンロード制限」とのみ記載</td></tr>
+      <tr><td><b>結合の無料上限</b></td><td>制限なし</td><td>1回25ファイル・合計100MBまで</td><td>回数の記載なし（ダウンロード回数に制限あり）</td></tr>
+      <tr><td><b>圧縮の無料上限</b></td><td>今回は試せず（道具がVMにない）</td><td>2ファイル・合計200MBまで</td><td>回数の記載なし（ダウンロード回数に制限あり）</td></tr>
+      <tr><td><b>透かし</b></td><td>なし</td><td>結合出力に透かし・広告ページなし（実測で確認）</td><td>透かし入れは有料の編集機能。結合出力に透かしが入る記載はなし</td></tr>
+      <tr><td><b>回数制限</b></td><td>なし</td><td>公式ページに回数の明記なし</td><td>「1日のダウンロード制限」とだけ記載。具体的な回数はなし</td></tr>
+      <tr><td><b>ファイルの行き先</b></td><td>自分のパソコンの中だけ（アップロードなし）</td><td>サーバーにアップロード。処理から2時間以内に削除</td><td>サーバーにアップロード。削除までの時間は公式ページに明記なし（今回の確認範囲）</td></tr>
+      <tr><td><b>料金</b></td><td>無料（Popplerは無料のソフト）</td><td>無料。Premiumは月5ドル（年払い）または月9ドル</td><td>無料。Proは有料（料金ページに月額の記載あり）</td></tr>
+      <tr><td><b>向き・不向き</b></td><td>コマンド操作ができる人。機密文書向き</td><td>たまに使う人。ブラウザだけで済ませたい人</td><td>たまに使う人。ただし回数上限が不透明な点に注意</td></tr>
+    </table>
+    </div>
+
+    <h2>ローカルツール：速い・無料・ファイルが外に出ない</h2>
+    <p>Popplerという無料のソフトに入っているpdfunite（結合）とpdfseparate（分割）を使いました。2ページのPDFを2本結合したら、0.011秒で4ページのPDFになりました。分割も0.012秒。アップロードしないので、ファイルがインターネットに出ません。機密文書や個人情報を含むPDFには、この方法が一番安心です。</p>
+    <p>ただし欠点もあります。コマンド（文字での操作）が必要なので、パソコン操作に慣れていない人にはハードルが高いです。圧縮は別の道具（qpdfやGhostscript）が要りますが、今回のVMには入っていなかったため試せていません。「無料で何でもできる」わけではなく、道具ごとに得意・不得意がある、というのが実測の感想です。</p>
+
+    <h2>iLovePDF：ログインなしで使えて、無料枠が広い</h2>
+    <p>iLovePDFの結合ページを開き、2本のPDFをアップロードして「Merge PDF」を押すだけでした。ログインやアカウント作成は求められず、処理は数秒で終わりました。ダウンロードした結合PDFをVM側で開いて確認したところ、4ページ・A4で、元の4ページ分が順番通りに入っており、透かしや広告ページはありませんでした。</p>
+    <p>公式の料金ページ（2026-12-01確認）によると、無料プランの結合は1回25ファイル・合計100MBまで、分割は1ファイル・100MBまで、圧縮は2ファイル・合計200MBまでです。回数制限は公式ページに明記がありません。結合の途中で回数制限やサイズ上限の警告、有料プランへの誘導は出ませんでした（ページ上に広告バナーとPremiumメニューはありました）。</p>
+    <p>注意点は2つです。1つ目は、ファイルはサーバーにアップロードされることです。公式のヘルプ記事によると、ファイルは処理から2時間以内に削除されますが、機密文書には向きません。2つ目は、回数制限が公式ページに書かれていないことです。検証記事によっては、1時間あたり数回で制限が出たとの報告もあります。条件は変わる可能性があるため、「公式ページに回数の明記なし」とだけ書いておきます。</p>
+
+    <h2>Smallpdf：無料プランの上限が「使ってみるまで分からない」</h2>
+    <p>Smallpdfの公式の料金ページ（2026-12-01確認）では、無料プランは「ダウンロード回数に制限あり」「1日のダウンロード制限」とだけ書かれています。具体的な回数は、ページに載っていません。比較記事では「1日2タスク」との報告がありますが、公式ページの数字ではないため、この記事では断定しません。</p>
+    <p>これが無料PDFツールの典型的な落とし穴です。できる・できないは料金ページに書いてありますが、「1日何回まで」が書いていないことが多いのです。たまに使う分には問題ありませんが、仕事で何本も処理したい日には、途中で止まる可能性があります。使う前に、自分の使い方（1日に何本処理するか）を考えておくのが大事です。なお、Smallpdfの透かし入れは有料の編集機能であり、結合そのものの出力に透かしが入るという公式の記載はありません。</p>
+
+    <h2>無料プランの落とし穴まとめ</h2>
+    <ul>
+      <li><b>回数制限は公式ページに書かれていないことがある：</b>Smallpdfは「1日のダウンロード制限」とだけ記載。iLovePDFは回数の明記なし。回数制限の有無は、使ってみるまで分からないことが多い。</li>
+      <li><b>制限は「1回あたり」と「1日あたり」で別：</b>iLovePDFの無料枠は「1回25ファイル・合計100MBまで」のように、1回あたりの上限で決まる。1日に何回でも使えるかどうかは、別の話。</li>
+      <li><b>圧縮の上限は結合より厳しい：</b>iLovePDFの無料は圧縮が2ファイル・合計200MBまで。大きなスキャンPDFは、1回で入りきらないことがある。</li>
+      <li><b>Webツールはファイルをアップロードする：</b>機密文書・個人情報を含むPDFは、ローカルツールで処理するのが無難。</li>
+      <li><b>透かしは「結合」では入らなかった：</b>今回のiLovePDFの結合出力に透かし・広告ページはなかった。ただし、ツールや操作によっては透かしが入るものもあるため、「無料＝透かしなし」とは限らない。</li>
+    </ul>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>たまに使うならiLovePDF、毎日何回も使うならローカルツールか有料プラン、機密文書はローカルツールで。</b>無料プランを選ぶときは、「1回あたりの上限」と「1日あたりの回数制限」を分けて確認するのがコツです。<b>回数の記載がないツールは、使う前に1回試して、自分の使い方で足りるか確かめるのが確実です。</b></p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>検証の範囲：</b>結合・分割は実際に試しました。圧縮はローカルで道具がそろわず、公式ページの制限のみ確認しています。Smallpdfの操作は今回実測しておらず、公式ページの記載にもとづきます。</li>
+      <li><b>回数制限の数値について：</b>公式ページに明記がないものは「報告がある」レベルで扱い、断定しません。Smallpdfの「1日2タスク」は比較記事の報告であり、公式の数字ではありません。料金・制限は変更されることがあるため、使うときに各社の料金ページで確認してください。</li>
+      <li><b>ファイルの削除について：</b>iLovePDFの「処理から2時間以内に削除」は公式のヘルプ記事の記載です。Smallpdfの削除までの時間は、今回の確認範囲では公式ページに明記がありませんでした。</li>
+      <li><b>ローカルツールの圧縮について：</b>Popplerには圧縮の道具が含まれていません。圧縮をローカルでやるには、qpdfやGhostscriptなど別の道具が必要です。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day5-task-manager-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">続くタスク管理ツールの条件：無料3サービスを「入力の速さ」で比較</a> — 無料ツールの「続く条件」を比べた記事</li>
+        <li><a href="day11-cloud-storage-free.html" style="color:#0284c7;font-weight:700;text-decoration:none">クラウドストレージ無料枠比較：容量より大事な「共有のしやすさ」</a> — 無料枠の落とし穴を比べた記事</li>
+        <li><a href="day3-ai-meeting-notes.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料AI議事録3種比較：同じ会議音声で精度と速度を検証</a> — 書類まわりの無料ツールを比べた記事</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
