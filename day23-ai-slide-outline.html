@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIでスライド構成を作る：ChatGPTとClaude、話の組み立て方の違い｜ワークツール試し隊</title>
+<meta name="description" content="同じテーマ『デスク周りを片付ける方法』の5分プレゼン構成案を、ChatGPT（ゲスト利用）とClaudeに作らせて比べた。話の順番・時間の合計・おまけの量の3点で違いが出た。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .answer{background:#f8fafc;border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;padding:22px 24px;margin:0 0 14px;color:var(--muted);font-size:.95rem}
+  .answer p:last-child{margin-bottom:0}
+  .answer b{color:var(--ink)}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td .num{color:#0284c7;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第23弾</span>
+    <h1>AIでスライド構成を作る：ChatGPTとClaude、話の組み立て方の違い</h1>
+    <p class="meta">第23弾 / AIツール / 検証日：2026-12-03</p>
+
+    <p class="notice"><b>開示：</b>この記事にはアフィリエイトリンクは含まれていません。ChatGPTはゲスト利用（ログインなし）、Claudeはセッション内での実行で、同じ課題を出して比べています（2026-12-03）。両方の回答の全文を載せています。</p>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：どちらが「正しい」構成ということはない。行動を促したいならChatGPT型、理由から納得させたいならClaude型。</b>両方とも5枚構成で、時間配分つきの回答でした。違いが出たのは3点です。(1)話の順番：ChatGPTは「まず分ける」から入り、Claudeは「なぜ散らかるか」から入る。(2)時間の合計：Claudeはちょうど5分、ChatGPTは各スライドの秒数の合計が4分40秒で、表の「5分」と20秒合いませんでした。(3)おまけの量：ChatGPTはデザインの助言・締めの一言・画像付きで盛りだくさん、Claudeは構成そのものに集中しています。<b>構成案はそのまま使うのではなく、自分の話の順番に直して使うのが正解です。</b></p>
+    </div>
+
+    <h2>検証の範囲：何を実測し、何が未検証か</h2>
+    <p>この記事では、確かめられたことと、確かめられていないことを分けて書いています。読むときの目安にしてください。</p>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+      <tr><th>比べたもの</th><th>実測できたこと</th><th>未検証のこと</th></tr>
+      <tr><td><b>ChatGPT</b><br>（ゲスト利用・ログインなし）</td><td><span class="num">ブラウザで実測</span><br>2026-12-03 18:20 JST頃に送信、1分未満（約30秒の待機で全文を確認）で回答完了。ログイン・アカウント作成なし。5枚構成、時間配分表・デザイン助言・締めの一言付き</td><td>ログイン後の利用（有料プランの機能など）。回答の再現性（同じ課題でも回ごとに回答は変わり得る）</td></tr>
+      <tr><td><b>Claude</b><br>（セッション内直接実行）</td><td><span class="num">セッション内で実測</span><br>2026-12-03 18:19 JSTに実行、数秒で即答。5枚構成、時間配分は合計ちょうど5分。聴き手への問いかけが1つあり</td><td>ブラウザ版・アプリ版での利用感。回答の再現性（同じ課題でも回ごとに回答は変わり得る）</td></tr>
+    </table>
+    </div>
+
+    <h2>出した課題</h2>
+    <p>両方に同じ課題を、そのままの文面で出しました。</p>
+    <div class="answer"><p><b>課題：</b>「『デスク周りを片付ける方法』というテーマで、社内向け5分プレゼン（5枚程度）のスライド構成案を作ってください。聴き手はデスクワーク中心の同僚です。各スライドのタイトルと話すポイントを箇条書きで。」</p></div>
+    <p>テーマはデスク周りで統一し、聴き手を「デスクワーク中心の同僚」に指定しました。枚数は「5枚程度」、時間は「5分」とだけ指定し、スライドの内容や順番はAIに任せています。</p>
+
+    <h2>ChatGPTの回答（全文）</h2>
+    <p>ゲスト利用（一時チャット）で、ログインなしで使えました。送信から1分未満で回答が表示されました。各スライドのカードには画像も表示されていました。</p>
+    <div class="answer">
+      <p>社内向けの5分プレゼンであれば、単に片付けのテクニックを紹介するだけでなく、<b>「デスクを整えることで、仕事の効率と集中力を高める」</b>というメッセージを軸にすると、同僚にも興味を持ってもらいやすくなります。</p>
+      <p>以下の5枚構成がおすすめです。</p>
+      <p><b>プレゼン構成案「デスク周りを片付ける方法」</b></p>
+      <p><b>スライド1：あなたのデスク、仕事しやすい環境ですか？</b><br>約45秒<br>・デスクの上に書類や小物が散らかっていないか問いかける<br>・必要なものを探す時間が、意外と仕事のロスになっている<br>・デスクの整理は、仕事の効率アップにつながる<br>・今日から実践できる簡単な片付け方法を紹介する</p>
+      <p><b>スライド2：まずは「必要・不要」を分ける</b><br>約60秒<br>・デスクの上にあるものを一度確認する<br>・毎日使うもの、時々使うもの、使わないものに分類する<br>・不要な書類や古いメモは処分する<br>・迷ったものは保管場所を決めて、机の上から移動する</p>
+      <p><b>スライド3：モノの定位置を決める</b><br>約60秒<br>・よく使うものは手の届く範囲に置く<br>・ペン、付箋、文房具などは定位置を決める<br>・書類はトレーやファイルで分類する<br>・ケーブル類はまとめて、デスク周りをすっきりさせる</p>
+      <p><b>スライド4：きれいな状態を維持する3つの習慣</b><br>約60秒<br>・使ったものは元の場所に戻す<br>・退勤前に5分間だけデスクを整理する<br>・不要な書類やメモをその日のうちに処理する<br>・週に1回、引き出しやパソコン周りも見直す</p>
+      <p><b>スライド5：まずは今日、5分だけ片付けてみよう！</b><br>約55秒<br>・デスク全体を一気に片付ける必要はない<br>・まずは机の上の不要なものを3つ捨ててみる<br>・よく使うものの置き場所を決める<br>・小さな習慣の積み重ねが、快適な仕事環境につながる<br>・「明日も気持ちよく仕事を始められるデスク」を目指そう</p>
+      <p><b>5分間の時間配分</b><br>1　問題提起・導入　45秒<br>2　必要・不要の仕分け　60秒<br>3　モノの定位置決め　60秒<br>4　きれいを保つ習慣　60秒<br>5　まとめ・行動喚起　55秒<br>合計　5分</p>
+      <p><b>スライド作成時のおすすめ</b><br>デザイン：白を基調に、青や緑をアクセントカラーにする<br>文字量：1枚につき3〜4項目程度に絞る<br>写真：散らかったデスクと整理されたデスクの比較写真を活用する<br>見せ方：文章だけでなく、ビフォー・アフターの写真やイラストを使う</p>
+      <p><b>プレゼン全体の締めくくりにおすすめの一言：</b><br>「デスクを片付けることは、単に見た目をきれいにすることではありません。仕事の無駄を減らし、気持ちよく働くための環境づくりです。まずは今日、5分だけ片付けてみませんか？」</p>
+      <p>この構成なら、専門的な知識がなくても理解しやすく、聴き手が「自分もやってみよう」と思える実践的な社内プレゼンになります。</p>
+    </div>
+    <p>なお、各スライドの秒数を合計すると45＋60＋60＋60＋55＝280秒（4分40秒）になりますが、回答内の時間配分表では合計を「5分」としています。これは回答の原文のままの数値で、こちらで勝手に直していません。20秒の食い違いがある、というのが今回の実測結果です。</p>
+
+    <h2>Claudeの回答（全文）</h2>
+    <p>セッション内で直接実行しました。数秒で即答でした（所要時間はセッション内実行のため目安です）。</p>
+    <div class="answer">
+      <p>5分・5枚の構成案を作りました。時間配分も入れています。</p>
+      <p><b>1枚目：タイトル（約30秒）</b><br>・タイトル：「デスク周りを片付ける方法 — 5分で分かる、散らからない仕組み」<br>・話すポイント：今日のゴールは「片付け方」ではなく「散らからない仕組み」を持ち帰ってもらうこと／片付けは一度きりのイベントではなく、仕組みで維持するもの</p>
+      <p><b>2枚目：なぜ散らかるのか（約1分）</b><br>・タイトル：「散らかる原因は3つだけ」<br>・話すポイント：①モノの置き場所が決まっていない ②「とりあえず置き」が増える ③片付けるタイミングがない<br>・聴き手への問いかけ：「あなたのデスクの上に、今すぐ使わないモノはいくつありますか？」</p>
+      <p><b>3枚目：片付ける3ステップ（約1分30秒）</b><br>・タイトル：「片付けは3ステップで終わらせる」<br>・話すポイント：①出す：デスクの上のモノを全部出す ②分ける：「毎日使う」「週に1回」「使わない」の3つに分ける ③しまう：「毎日使う」だけを手の届く範囲に置く<br>・ポイント：完璧を目指さず、「使わない」は箱にまとめて1か月様子を見る</p>
+      <p><b>4枚目：散らからない仕組み（約1分）</b><br>・タイトル：「散らかさない仕組みは、この3つ」<br>・話すポイント：①帰る前に3分だけリセットする ②新しいモノを入れたら古いモノを1つ出す ③ケーブルと書類は「定位置」を決めて、そこ以外に置かない<br>・ポイント：仕組みは小さいほど続く。3分ルールは誰でも今日からできる</p>
+      <p><b>5枚目：まとめと、今日からの一歩（約30秒）</b><br>・タイトル：「今日からの一歩は、帰る前の3分だけ」<br>・話すポイント：まとめ：出す→分ける→しまう、の3ステップと、帰る前3分のリセット／最初の一歩は「今日帰る前にデスクの上を3分だけ片付ける」こと／質問があればどうぞ</p>
+    </div>
+    <p>時間配分は30秒＋1分＋1分30秒＋1分＋30秒で、合計ちょうど5分になります。特定の商品名は出てこない一般論でした。</p>
+
+    <h2>違いは3つ</h2>
+    <h3>1. 話の順番：ChatGPTは「まず分ける」、Claudeは「なぜ散らかるか」</h3>
+    <p>ChatGPTは問題提起から入り、すぐ「必要・不要を分ける」という行動に進みます。聴き手を問いかけで引き込んで、行動へつなげる流れです。Claudeは「散らかる原因は3つだけ」から入り、理由を納得させてから手順に進みます。どちらも5枚で、どちらも最後は行動喚起で締めますが、入口が違います。プレゼンの聴き手が「とりあえずやり方が知りたい」人ならChatGPT型、「なぜ片付かないのかが知りたい」人ならClaude型が合いそうです。</p>
+    <h3>2. 時間の合計：Claudeはぴったり5分、ChatGPTは20秒足りない</h3>
+    <p>Claudeの時間配分は30秒＋1分＋1分30秒＋1分＋30秒で、合計ちょうど5分です。ChatGPTは各スライドの秒数を合計すると280秒（4分40秒）で、回答内の時間配分表の「合計5分」と20秒合いません。構成案として使うときは、時間配分は自分で足し直す必要があります。AIの出した数字は、そのまま信じずに検算する、というのが今回の教訓です（Day16の表の合計は両方とも正解でしたが、今回は時間の合計で差が出ました）。</p>
+    <h3>3. おまけの量：ChatGPTは盛りだくさん、Claudeは構成に集中</h3>
+    <p>ChatGPTは構成のあとに「スライド作成時のおすすめ」（デザイン・文字量・写真・見せ方）と締めの一言が付き、各スライドのカードには画像も表示されていました。構成案だけでなく、スライド作りの助言まで一度にもらえます。Claudeは構成そのものに集中し、代わりに2枚目に聴き手への問いかけが入っていました。助言までほしいならChatGPT、構成だけをすっきりほしいならClaude、という使い分けになります。</p>
+
+    <h2>使い分け：聴き手にどう動いてほしいかで選ぶ</h2>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+      <tr><th>比べる点</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th></tr>
+      <tr><td><b>枚数</b></td><td>5枚</td><td>5枚</td></tr>
+      <tr><td><b>話の順番</b></td><td>問題提起 → 仕分け → 定位置 → 維持する習慣 → 行動喚起</td><td>タイトル → 散らかる原因 → 片付ける3ステップ → 散らからない仕組み → まとめ</td></tr>
+      <tr><td><b>時間配分</b></td><td>各スライドに秒数付き。合計は280秒（4分40秒）で、表の「5分」と20秒合わない</td><td>各スライドに時間付き。合計ちょうど5分</td></tr>
+      <tr><td><b>聴き手への問いかけ</b></td><td>1枚目のタイトルが問いかけ型（「あなたのデスク、仕事しやすい環境ですか？」）</td><td>2枚目に問いかけが1つ（「今すぐ使わないモノはいくつありますか？」）</td></tr>
+      <tr><td><b>おまけ</b></td><td>デザイン助言・締めの一言・画像付き</td><td>構成のみ（問いかけ付き）</td></tr>
+      <tr><td><b>所要時間</b></td><td>1分未満（約30秒の待機で全文を確認）</td><td>数秒で即答（セッション内実行のため目安）</td></tr>
+    </table>
+    </div>
+    <p>どちらも「5分・5枚・時間配分付き」という課題の条件は満たしていました。違いは、話の組み立て方と、数字の検算の要否です。構成案は、そのまま使うのではなく、自分の話の順番に直して使うのが正解です。特に時間配分は、AIの出した数字をそのまま信じず、自分で足し直してください。</p>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>行動を促したいならChatGPT型、理由から納得させたいならClaude型。時間配分は自分で足し直す。</b>ChatGPTは問題提起から行動へ直結する流れで、デザイン助言まで付いてきます。Claudeは原因から手順へ進む流れで、時間の合計がぴったり5分です。<b>構成案は、そのまま使うのではなく、自分の話の順番に直して使う。</b>数字は検算してから使うのが、AIに構成を作らせるときの鉄則です。</p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>回答は回ごとに変わり得ます：</b>同じ課題でも、AIの回答は実行のたびに変わることがあります。今回の結果は2026-12-03の1回の実測です。</li>
+      <li><b>ChatGPTの時間の食い違いについて：</b>各スライドの秒数の合計（280秒＝4分40秒）と、回答内の時間配分表の「合計5分」は、回答の原文のままです。こちらで勝手に直していません。</li>
+      <li><b>Claudeの所要時間について：</b>セッション内での直接実行のため、所要時間は目安です。ブラウザ版・アプリ版での速度は測っていません。</li>
+      <li><b>スライドそのものは作っていません：</b>今回は構成案（タイトルと話すポイント）までの比較です。実際のスライドファイルの作成やデザインの出来は比べていません。</li>
+      <li><b>ログインについて：</b>ChatGPTはゲスト利用（ログインなし）で試しました。ログイン後の利用や有料プランの機能は今回の検証範囲外です。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day16-ai-make-table.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに表を作らせる：ChatGPTとClaude、合計と並べ替えの正確さを比べた</a> — 同じ2つのAIでの表の正確さ比べ</li>
+        <li><a href="day19-ai-proofreading-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い</a> — 同じ2つのAIでの校正の違い</li>
+        <li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト：メール・要約・言い換えで使える／使えないの境界</a> — 同じ2つのAIでの文章作成の違い</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
