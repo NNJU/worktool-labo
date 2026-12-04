@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USB-Cケーブルの選び方：W数・長さ・断線しにくさの3点チェック｜ワークツール試し隊</title>
+<meta name="description" content="サンワダイレクトのUSB Type-Cケーブル 500-USB080（PD240W対応・L字・1m）と500-USB079（PD100W対応）の仕様を公式情報で確認。240Wの意味・長さ・コネクタの形の3点で比べた。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td .num{color:#0284c7;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:14px 28px;text-decoration:none;margin:6px 0 14px;box-shadow:0 10px 22px rgba(249,115,22,.35)}
+  .afflink:hover{opacity:.92}
+  .product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+    border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+  .product-fig svg{display:block;width:100%;height:auto}
+  .product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第24弾</span>
+    <h1>USB-Cケーブルの選び方：W数・長さ・断線しにくさの3点チェック</h1>
+    <p class="meta">第24弾 / デスクガジェット / 検証日：2026-12-04 #PR</p>
+
+    <p class="notice"><b>#PR 開示：</b>この記事には楽天アフィリエイトリンクが含まれています。リンク先で購入があった場合、当メディアに報酬が発生することがあります。商品の仕様は楽天商品ページとメーカー発表の公開情報で確認しています（2026-12-04）。手元に現物はなく、試用レビューではありません。価格は変動するため断定しません。今回の確認では価格表示を取得できなかったため、記事では参考価格を載せていません。リンク先の表示価格をご確認ください。</p>
+
+    <figure class="product-fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="L字コネクタのUSB-Cケーブルと240W・100Wのイメージ図">
+        <rect x="40" y="230" width="560" height="14" rx="7" fill="#bae6fd"/>
+        <text x="320" y="275" text-anchor="middle" font-size="15" font-weight="bold" fill="#17334d" font-family="sans-serif">L字コネクタはケーブルが横に出ない（イメージ）</text>
+        <path d="M120 230 L120 130 Q120 110 140 110 L220 110" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+        <rect x="220" y="96" width="70" height="28" rx="8" fill="#fff" stroke="#0284c7" stroke-width="4"/>
+        <text x="255" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#0284c7" font-family="sans-serif">240W対応</text>
+        <text x="170" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#17334d" font-family="sans-serif">長さ 1m</text>
+        <path d="M380 230 L380 130 Q380 110 400 110 L480 110" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>
+        <rect x="480" y="96" width="70" height="28" rx="8" fill="#fff" stroke="#f97316" stroke-width="4"/>
+        <text x="515" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#ea580c" font-family="sans-serif">100W対応</text>
+        <text x="430" y="200" text-anchor="middle" font-size="14" font-weight="bold" fill="#17334d" font-family="sans-serif">長さ 1m</text>
+        <text x="320" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#5d7285" font-family="sans-serif">重さ・太さ・形は同じ。違うのはW数だけ</text>
+      </svg>
+      <figcaption>イラスト（イメージ）：左が240W対応タイプ、右が100W対応タイプ。実際の商品（サンワダイレクト 500-USB080／500-USB079）の写真ではありません。</figcaption>
+    </figure>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：240Wが必要なのは、240W対応の充電器と機器を持っている人だけ。それ以外の人は100W版でも同じ使い心地です。</b>今回比べた2本は、長さ1m・重さ約28g・太さ約4mm・片側L字コネクタ・シリコンメッシュと、W数以外は同じ仕様です。240Wは「最大」の話で、充電器と機器の両方が48VのPD 3.1に対応していないと240Wでは充電されません。Day12の65W充電器と組み合わせたら、充電は65Wが上限になります。<b>決め手は「W数」「長さ」「コネクタの形」の3つです。</b></p>
+    </div>
+
+    <h2>比べた商品</h2>
+    <p>中心に取り上げるのは、サンワダイレクトのUSB Type-Cケーブル 500-USB080（PD240W対応）です。仕様は楽天商品ページの公開情報で確認しています（2026-12-04）。比較対象として、同じシリーズの500-USB079（PD100W対応）の仕様もサンワサプライのプレスリリース（2024-03-14）で確認しました。</p>
+    <div class="tscroll">
+    <table>
+      <colgroup><col style="width:26%"><col style="width:37%"><col style="width:37%"></colgroup>
+      <tr><th>比べる点</th><th>500-USB080（PD240W対応）</th><th>500-USB079（PD100W対応）</th></tr>
+      <tr><td><b>USB PD仕様</b></td><td>最大 DC48V/5A（240W）、eMarker内蔵</td><td>最大 DC20V/5A（100W）、eMarker内蔵</td></tr>
+      <tr><td><b>ケーブル長</b></td><td>約1m（コネクタカバーの長さを含む）</td><td>約1m</td></tr>
+      <tr><td><b>重さ</b></td><td>約28g</td><td>約28g</td></tr>
+      <tr><td><b>ケーブル直径</b></td><td>約4mm</td><td>約4mm</td></tr>
+      <tr><td><b>コネクタ形状</b></td><td>片側L字、Type-Cオス - Type-Cオス</td><td>片側L字、Type-Cオス - Type-Cオス</td></tr>
+      <tr><td><b>ケーブル被覆</b></td><td>シリコンメッシュ（しなやかで絡みにくい）</td><td>シリコンメッシュ（しなやかで絡みにくい）</td></tr>
+      <tr><td><b>データ転送</b></td><td>USB2.0対応（480Mbpsまで）</td><td>USB2.0対応（480Mbpsまで）</td></tr>
+      <tr><td><b>カラー</b></td><td>ブラック／ホワイト</td><td>ブラック／ホワイト</td></tr>
+      <tr><td><b>取扱説明書</b></td><td>あり</td><td>あり</td></tr>
+      <tr><td><b>保証期間</b></td><td>初期不良のみ</td><td>初期不良のみ</td></tr>
+      <tr><td><b>生産国</b></td><td>中国</td><td>中国</td></tr>
+    </table>
+    </div>
+    <p>2本の違いはW数だけで、長さ・重さ・太さ・コネクタの形・材質は同じです。500-USB080は「PD240W対応なので充電ケーブルや電源ケーブルに最適」と商品ページに書かれています。500-USB079は同じシリーズの100W版で、プレスリリースによれば「最大100Wもの高速充電が可能」とされています。</p>
+
+    <h2>選ぶときの3点</h2>
+    <h3>1. W数：240Wは「最大」の話</h3>
+    <p>これが一番の勘違いポイントです。240W対応のケーブルを買っても、充電器と機器の両方が48VのPD 3.1に対応していないと、240Wでは充電されません。Day12で紹介した65Wの充電器（UGREEN Nexode 65W）と組み合わせたら、充電は65Wが上限です。ケーブルだけ太く・強くしても、充電は速くなりません。240Wの充電器（ノートPC用の大出力タイプ）と、240W充電に対応したノートPCを持っている人だけが、240W版の恩恵を受けられます。それ以外の人は、100W版でも充電の速さは変わりません。100Wでも、ノートPC・タブレット・スマートフォンの多くは十分に充電できます。</p>
+    <h3>2. 長さ：1mが届くかどうか</h3>
+    <p>2本とも長さは約1mです。机の上のコンセントや、机に置いた充電器からノートPCまでなら、1mで十分なことが多いです。ただし、床のコンセントから机の上までケーブルを引く使い方や、充電器が遠い場所にある場合は、1mでは届きません。買う前に、充電器から機器までの距離を測ってください。長さが足りないと、ケーブルがピンと張ってコネクタに負担がかかります。逆に長すぎるケーブルは机の上で絡まりやすくなるので、Day18のケーブル整理で触れた考え方と同じく、「ちょうどいい長さ」を選ぶのが基本です。2m版が要る人は、このシリーズの1m版では足りないため、別の長さのケーブルを探す必要があります。</p>
+    <h3>3. コネクタの形と断線しにくさ：L字とシリコンメッシュ</h3>
+    <p>2本とも片側がL字コネクタです。L字は、ケーブルが横に出ないので、机の端や壁際で邪魔になりにくく、ノートPCの横にケーブルがはみ出しにくい形です。ケーブル被覆はシリコンメッシュで、表面が滑らかで柔らかく、絡まりにくい作りとされています。ただし、柔らかさ・絡みにくさ・断線しにくさは、手元に現物がないため測っていません。断線しにくさは、コネクタの付け根の補強や、ケーブルを曲げる回数でも変わります。長く使うなら、コネクタの付け根が固い作りかどうかも、買う前に商品ページの写真で見ておくと安心です。</p>
+
+    <h2>データ転送の落とし穴：240WでもUSB2.0</h2>
+    <p>もうひとつ、見落としやすい点があります。240W対応でも、このケーブルはUSB2.0です。データ転送は480Mbpsまでで、映像出力には使えません。Day6のUSB-Cハブの記事でも触れたとおり、映像を出すには映像出力に対応したケーブルが必要です。「速いケーブル＝何でも速い」ではなく、240Wはあくまで充電の速さの話です。充電専用と割り切って選ぶか、データ転送も速くしたいならUSB 3.xやThunderbolt対応のケーブルを別に探してください。充電とデータ転送を1本で済ませたい人は、W数と転送速度の両方を仕様表で確認する必要があります。</p>
+
+    <h2>買う前に測る3つ</h2>
+    <ul>
+      <li><b>長さ：</b>充電器から機器までの距離を測ってください。約1mで届くかどうかが分かれ目です。床のコンセントから机の上まで引く使い方は、1mでは足りないことが多いです。</li>
+      <li><b>W数：</b>自分の充電器と機器が何Wまで対応しているかを確認してください。240W対応の充電器と機器を持っていない人は、100W版でも充電の速さは変わりません。充電器のW数は、Day12の充電器の記事と同じく「合計出力」か「1ポートあたり」かも見てください。</li>
+      <li><b>コネクタの形：</b>L字コネクタが当たる場所を確認してください。ノートPCのポートが奥まった場所にある場合や、ケースを付けたスマートフォンでは、L字の向きによっては干渉することがあります。自分の機器のポートの位置と、ケースの厚みを測ってください。</li>
+    </ul>
+
+    <h2>USB-Cケーブルの商品リンク</h2>
+    <p>この記事で紹介したUSB-Cケーブルです。比較対象の500-USB079は仕様のみ紹介しており、リンクは貼っていません。</p>
+    <a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F500-usb080%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で サンワダイレクト USB Type-Cケーブル 500-USB080（PD240W対応）を見る（サンワダイレクト楽天市場店）</a>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>240Wが必要なのは、240W対応の充電器と機器を持っている人だけ。それ以外は100W版でも同じ使い心地です。</b>2本はW数以外ほぼ同じ仕様で、長さ1m・重さ約28g・L字コネクタ・シリコンメッシュは共通です。240Wは充電器と機器の両方が48VのPD 3.1に対応して初めて出る速さで、65Wの充電器と組み合わせても65Wが上限です。<b>買う前に測るのは、長さ・W数・コネクタの形の3つ。</b></p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>試用レビューではありません：</b>手元に現物はなく、仕様は楽天商品ページとメーカー発表の公開情報にもとづきます。柔らかさ・絡みにくさ・断線しにくさ・実際の充電速度は測っていません。</li>
+      <li><b>価格は断定しません：</b>今回の確認（2026-12-04）では価格表示を取得できなかったため、記事では参考価格を載せていません。購入時はリンク先の表示価格をご確認ください。</li>
+      <li><b>500-USB079の楽天商品ページについて：</b>今回の確認では、500-USB079の楽天商品ページが開けるかどうかを確認できませんでした（取得サービスでは404、ライブブラウザでは楽天全体に接続できず、存在の有無も判定できませんでした）。500-USB079の仕様はサンワサプライのプレスリリース（2024-03-14）で確認しています。リンクは、ページの存在を確認できた500-USB080のみ貼っています。</li>
+      <li><b>240Wの前提について：</b>240Wで充電するには、充電器・ケーブル・機器のすべてがPD 3.1（48V／5A）に対応している必要があります。どれかひとつでも対応していないと、240Wでは充電されません。</li>
+      <li><b>データ転送と映像出力について：</b>このケーブルはUSB2.0対応で、データ転送は480Mbpsまで、映像出力には対応していません。映像を出すには別規格のケーブルが必要です。</li>
+      <li><b>保証期間：</b>両製品とも保証期間は「初期不良のみ」と記載があります。長期の保証はありません。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day12-gan-charger-65w.html" style="color:#0284c7;font-weight:700;text-decoration:none">GaN充電器65Wは正義か：複数台充電の発熱・速度・ケーブル選び</a> — ケーブルと組み合わせる充電器のW数の話</li>
+        <li><a href="day6-usb-c-hub-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">USB-Cハブの失敗しない選び方：4K/60Hz・PD給電・自分のPC対応チェック表</a> — 映像出力とPD給電の見方</li>
+        <li><a href="day18-cable-management-tray-vs-box.html" style="color:#0284c7;font-weight:700;text-decoration:none">デスクのケーブル整理：トレー型 vs ボックス型、選ぶときの3点</a> — ケーブルの長さと机の上の整理の話</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
