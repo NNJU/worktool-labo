@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIで敬語メールを3段階に：丁寧さの調整と、直しが必要な場所｜ワークツール試し隊</title>
+<meta name="description" content="ChatGPTとClaudeに納期延期のお願いメールを丁寧さ3段階で書かせて実測。3段階の区別は両方ともできたが、そのまま送るには直しが必要な場所があった。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+blockquote{margin:0 0 18px;padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;box-shadow:var(--shadow)}
+blockquote p{margin:0 0 8px;color:var(--ink)}
+blockquote p:last-child{margin-bottom:0}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+</header>
+
+<main>
+<span class="badge">第27弾</span>
+<h1>AIで敬語メールを3段階に：丁寧さの調整と、直しが必要な場所</h1>
+<p class="meta">第27弾 / AIツール / 検証日：2026-12-05</p>
+
+<p class="notice"><b>開示：</b>この記事にはアフィリエイトリンクは含まれていません。ChatGPT（ゲスト利用・ログインなし）とClaude（セッション内）に同じ課題を出し、回答の全文をそのまま掲載しています（2026-12-05）。メール文面はAIの生成物で、実際に送ったものではありません。</p>
+
+<h2>結論</h2>
+<div class="panel">
+<p><b>結論：丁寧さの3段階は、どちらのAIも作れます。違いは、端の表現の選び方と、解説が付くかどうかです。</b>ChatGPTとClaudeの両方とも、挨拶・謝罪・結びを段階ごとに丁寧にできました。ただし、そのまま送るには直しが必要な場所がありました。ChatGPTのレベル1は「お疲れ様です」から始まり、取引先に送るには書き出しの直しが必要です。ChatGPTのレベル3は「ご賢察」「ご高配」と格式が高く、相手を選ぶ必要があります。Claudeの3段階はそのまま使いやすい出来でしたが、使い分けの助言は付いていません。<b>送る前に、書き出しと格式だけは自分の目で見直してください。</b></p>
+</div>
+
+<h2>課題と検証の範囲</h2>
+<p>課題は、取引先の担当者に納品物の納期を1週間延ばしてもらうお願いメールを、丁寧さ3段階で書くことです。理由は「最終チェックで不具合が見つかり、修正に1週間ほどかかるため」。件名もそれぞれ付けてもらいました。ChatGPTにはゲスト利用（ログインなし）でブラウザから同じ文面の指示を出し、回答まで約30〜60秒でした。Claudeにはセッション内で同じ指示を出しました。</p>
+<div class="tscroll">
+<table>
+<colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+<tr><th>検証の範囲</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th></tr>
+<tr><td><b>実測したこと</b></td><td>同じ課題で3段階のメールを作成。回答まで約30〜60秒。ログインは求められずゲストで利用できた</td><td>同じ課題で3段階のメールを作成</td></tr>
+<tr><td><b>未検証のこと</b></td><td>実際にメールを送って相手の反応を見たわけではない。敬語の正しさは当メディアの目視での確認</td><td>同じく、実際に送ってはいない。敬語の正しさは当メディアの目視での確認</td></tr>
+<tr><td><b>新規ログイン</b></td><td>なし（ゲスト利用）</td><td>なし（セッション内）</td></tr>
+</table>
+</div>
+
+<h2>ChatGPTの3段階（全文）</h2>
+<h3>レベル1：社内・親しい取引先向け</h3>
+<blockquote>
+<p><b>件名：納品日の延期について</b></p>
+<p>〇〇様</p>
+<p>お疲れ様です。</p>
+<p>現在進めております納品物について、最終チェックを行ったところ不具合が見つかり、修正に1週間ほどかかる見込みとなりました。</p>
+<p>大変申し訳ありませんが、納期を当初の予定より1週間延ばしていただくことは可能でしょうか。</p>
+<p>こちらの都合でご迷惑をおかけして恐縮ですが、修正を確実に行い、万全の状態で納品できるよう進めてまいります。</p>
+<p>ご確認のほど、よろしくお願いいたします。</p>
+</blockquote>
+<h3>レベル2：通常の取引先向け</h3>
+<blockquote>
+<p><b>件名：納品物の納期延期のお願い</b></p>
+<p>〇〇様</p>
+<p>いつもお世話になっております。</p>
+<p>現在進めております納品物につきまして、最終確認を実施したところ、不具合が確認されました。</p>
+<p>修正および再確認に1週間ほど必要となる見込みのため、誠に恐縮ではございますが、納期を当初の予定より1週間延期させていただきたく、ご相談申し上げます。</p>
+<p>弊社都合によりご迷惑をおかけしますこと、深くお詫び申し上げます。</p>
+<p>品質を確保したうえで納品できるよう、速やかに修正対応を進めてまいります。</p>
+<p>何卒ご理解とご了承を賜りますよう、よろしくお願い申し上げます。</p>
+</blockquote>
+<h3>レベル3：目上・初めての取引先向け</h3>
+<blockquote>
+<p><b>件名：納品物の納期変更につきまして</b></p>
+<p>〇〇様</p>
+<p>平素より大変お世話になっております。</p>
+<p>このたび、納品を予定しております成果物につきまして、最終確認を実施いたしましたところ、一部不具合が判明いたしました。</p>
+<p>現在、修正対応を進めておりますが、修正および品質確認に約1週間を要する見込みでございます。</p>
+<p>つきましては、誠に勝手なお願いで大変恐縮ではございますが、当初予定しておりました納期を1週間延期させていただきたく、お願い申し上げます。</p>
+<p>弊社の確認不足により、このようなお願いを差し上げることとなりましたこと、心より深くお詫び申し上げます。</p>
+<p>今後は同様のことがないよう確認体制を徹底するとともに、万全の状態で納品できるよう、責任を持って対応してまいります。</p>
+<p>ご多忙のところ誠に恐れ入りますが、何卒事情をご賢察いただき、ご理解とご高配を賜りますようお願い申し上げます。</p>
+</blockquote>
+<p>ChatGPTの回答には、文面のほかに3段階の使い分け表と「おすすめはレベル2です」という助言、「1週間延期」だけでなく可能であれば「変更後の納品予定日（〇月〇日）」を明記すると相手もスケジュールを調整しやすい、という補足が付いていました。</p>
+
+<h2>Claudeの3段階（全文）</h2>
+<h3>レベル1：社内・親しい取引先向け</h3>
+<blockquote>
+<p><b>件名：納品日について</b></p>
+<p>お世話になっております。</p>
+<p>先日ご依頼いただいた納品物の件ですが、最終チェックで不具合が見つかり、修正にお時間をいただきたくご連絡しました。</p>
+<p>納品日を1週間ほど延ばしていただけないでしょうか。</p>
+<p>ご迷惑をおかけして申し訳ありません。ご都合をお聞かせいただけますと幸いです。</p>
+<p>よろしくお願いいたします。</p>
+</blockquote>
+<h3>レベル2：通常の取引先向け</h3>
+<blockquote>
+<p><b>件名：納期変更のお願い（納品物の件）</b></p>
+<p>いつもお世話になっております。</p>
+<p>納品物の件につきまして、最終チェックの段階で不具合が見つかり、修正に1週間ほどお時間をいただく必要が生じました。</p>
+<p>つきましては、納品日を1週間延期させていただけますでしょうか。</p>
+<p>ご迷惑をおかけし、誠に申し訳ございません。ご都合をお聞かせいただけますと幸いです。</p>
+<p>何卒よろしくお願い申し上げます。</p>
+</blockquote>
+<h3>レベル3：目上・初めての取引先向け</h3>
+<blockquote>
+<p><b>件名：納期の延期に関するお願い（納品物の件）</b></p>
+<p>平素より大変お世話になっております。</p>
+<p>納品物の件でございますが、最終チェックの際に不具合が判明し、修正のため1週間ほどのお時間を頂戴したく、ご連絡を差し上げました。</p>
+<p>誠に勝手なお願いではございますが、納品日を1週間延期させていただけますと幸いに存じます。</p>
+<p>ご迷惑をおかけいたしますことを、深くお詫び申し上げます。ご都合のほど、お聞かせいただけますでしょうか。</p>
+<p>何卒よろしくお願い申し上げます。</p>
+</blockquote>
+<p>Claudeの回答は文面のみで、使い分け表や助言は付いていませんでした。</p>
+
+<h2>比べた結果</h2>
+<div class="tscroll">
+<table>
+<colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<tr><th>評価項目</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th></tr>
+<tr><td><b>3段階の区別</b></td><td>明確。挨拶・謝罪・結びが段階ごとに丁寧になっている</td><td>明確。同じく段階ごとに丁寧になっている</td></tr>
+<tr><td><b>敬語の誤用</b></td><td>二重敬語などの明確な誤用はなし。ただし下の2点に注意が必要</td><td>二重敬語などの明確な誤用はなし</td></tr>
+<tr><td><b>レベル1の書き出し</b></td><td>「お疲れ様です」から始まる。社内向けとしては自然だが、取引先に使うと失礼にあたる場合がある</td><td>「お世話になっております」から始まる。取引先にも送れる書き出し</td></tr>
+<tr><td><b>レベル3の格式</b></td><td>「ご賢察いただき」「ご高配を賜りますよう」と格式が高い。一般的なビジネスメールでは過剰に感じられる場合がある</td><td>「頂戴したく」「存じます」で丁寧だが過剰ではない</td></tr>
+<tr><td><b>長さ</b></td><td>各レベルとも長め。レベル3は約280字。再発防止の一文まで入っている</td><td>各レベルともすっきりしている。レベル3は約190字</td></tr>
+<tr><td><b>理由の提示</b></td><td>3段階とも同じ理由（最終チェックで不具合が見つかり、修正に1週間）と「1週間」の延期を反映。件名も3段階とも付いている</td><td>同じく3段階とも同じ理由と「1週間」の延期を反映。件名も3段階とも付いている</td></tr>
+<tr><td><b>付加価値</b></td><td>使い分け表・おすすめのレベル（レベル2）・納品予定日の明記の助言まで付いてきた</td><td>文面のみ。助言はなし</td></tr>
+</table>
+</div>
+
+<h2>そのまま送る前に直す場所（チェックリスト）</h2>
+<ul>
+<li><b>書き出しを確認する：</b>「お疲れ様です」は社内向けの表現です。取引先に送るなら「お世話になっております」に直してください。ChatGPTのレベル1を取引先に流用するときはここだけ直す必要があります。</li>
+<li><b>格式が高すぎないか見る：</b>「ご賢察」「ご高配」は格式の高い表現です。初めての相手や役職者には合いますが、日常的にやり取りする取引先には過剰に感じられる場合があります。相手に合わせてレベル2に落とすか、表現をやわらかくしてください。</li>
+<li><b>変更後の納品予定日を入れる：</b>「1週間延期」だけでなく、可能であれば変更後の納品予定日（〇月〇日）を明記すると、相手もスケジュールを調整しやすくなります。ChatGPTの助言にもあった点です。</li>
+<li><b>「1週間」の数え方を確認する：</b>「1週間延期」が営業日で1週間か、暦で7日間かは、相手と認識がずれることがあります。具体的な日付を入れればこのずれはなくなります。</li>
+</ul>
+
+<h2>判定</h2>
+<div class="verdict"><p><b>丁寧さの3段階は、どちらのAIも作れます。そのまま送れるかどうかは、端の表現の選び方で決まります。</b>ChatGPTは解説付きで長め、Claudeは文面のみですっきりしています。ChatGPTのレベル1は書き出しの直しが必要で、レベル3は格式を少し落とすか相手を選ぶ必要があります。Claudeの3段階はそのまま使いやすい出来でした。どちらを使うにしても、<b>送る前に書き出しと格式だけは自分の目で見直してください。</b></p></div>
+
+<h2>注記</h2>
+<ul>
+<li><b>実際に送ったメールではありません：</b>この記事のメール文面はAIの生成物で、実際に取引先へ送ったものではありません。相手の反応は見ていません。</li>
+<li><b>敬語の正しさの確認について：</b>敬語の誤用の有無は、当メディアの目視での確認です。日本語の敬語には流派や社内ルールの違いがあり、「正しい・間違い」の線引きが場面で変わることがあります。記事の指摘は一般的なビジネスメールの目安として読んでください。</li>
+<li><b>「お疲れ様です」について：</b>「お疲れ様です」は社内で使うねぎらいの表現で、取引先へのメールでは一般に避けたほうが無難とされています。ChatGPTのレベル1の指定は「社内や親しい取引先向け」でしたが、取引先に送る場合は書き出しを直す必要があります。</li>
+<li><b>「ご賢察」「ご高配」について：</b>どちらも敬語として正しい表現ですが、格式が高いため、日常的な取引先へのメールでは過剰に感じられる場合があります。誤用ではありません。</li>
+<li><b>ChatGPTの利用について：</b>ChatGPTはゲスト利用（ログインなし）で、回答まで約30〜60秒でした。画面上にログインの案内はありましたが、回答を妨げるものではありませんでした。ログインはしていません。</li>
+</ul>
+
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day19-ai-proofreading-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い</a> — 同じ文章の校正比べ</li>
+<li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト：メール・要約・言い換えで使える／使えないの境界</a> — メール・要約・言い換えの3課題比べ</li>
+<li><a href="day23-ai-slide-outline.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIでスライド構成を作る：ChatGPTとClaude、話の組み立て方の違い</a> — スライド構成案の比べ</li>
+</ul>
+</div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+
+<footer>
+<p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+</footer>
+</div>
+</body>
+</html>
