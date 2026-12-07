@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIにExcelの関数を聞く：ChatGPTとClaude、答えの正確さと説明の分かりやすさ｜ワークツール試し隊</title>
+<meta name="description" content="同じExcelの計算をChatGPTとClaudeに聞いた実測。金額と合計は両方とも正解の12,450円。12月だけ合計するSUMIFSでは書き方が2つに分かれ、ChatGPTのDATE関数を使った書き方のほうが堅い結果に。両方の回答の全文付き。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td.num{color:#0284c7;font-weight:800}
+  .answer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .answer h3{margin-top:0}
+  .answer p:last-child{margin-bottom:0}
+  code{background:#e0f2fe;color:#075985;border-radius:6px;padding:2px 8px;font-size:.92em;font-weight:700}
+  pre{background:#0f2a3d;color:#e0f2fe;border-radius:12px;padding:18px 20px;overflow-x:auto;font-size:.9rem;line-height:1.7;margin:0 0 16px}
+  pre code{background:none;color:inherit;padding:0;font-weight:400}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第30弾</span>
+    <h1>AIにExcelの関数を聞く：ChatGPTとClaude、答えの正確さと説明の分かりやすさ</h1>
+    <p class="meta">第30弾 / AIツール / 検証日：2026-12-07</p>
+
+    <p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。ChatGPT（ゲスト利用・一時チャット、ログインなし、ブラウザ経由）とClaude（セッション内）に同じ2つの課題を出し、2026-12-07に実測しました。関数と計算結果は手計算で検算していますが、実際のExcelでの貼り付け実行はしていません。ChatGPTの所要時間は各20秒以内（送信から完了確認までの目安）で、正確な秒数は計測していません。Claudeはセッション内のため即答（数秒）です。</p>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：簡単な計算なら、どちらのAIも正解する。違いが出るのは、日付のような「条件の書き方」。</b>課題1（単価×数量の金額と合計）は両方とも正解で、答えは12,450円。課題2（2026年12月の売上だけ合計）は、両方ともSUMIFSを使う点は同じだが、書き方が2つに分かれた。<b>ChatGPTの書き方（DATE関数＋「2027年1月1日より前」）のほうが、日付の扱いが堅い。</b>Claudeの書き方（日付を文字列で指定＋「2026/12/31以下」）も12月の合計としては正しいが、日付が文字列だと条件に一致しない場合がある。<b>答えをもらったら、計算結果だけは自分の手で検算すること。</b></p>
+    </div>
+
+    <h2>課題と結果の比べ表</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>課題</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th><th>検算</th></tr>
+        <tr><td><b>課題1：金額と合計</b><br>商品A 1200円×3個、商品B 850円×5個、商品C 2300円×2個</td><td><code>=B2*C2</code> を下にコピー、合計は <code>=SUM(D2:D4)</code>。答えは12,450円。計算結果の表と「*は掛け算」「円表示は書式設定で」という補足付き</td><td><code>=B2*C2</code> を下にコピー、合計は <code>=SUM(D2:D4)</code>。答えは12,450円。別解として <code>=SUMPRODUCT(B2:B4,C2:C4)</code> も提示</td><td class="num">両方とも正解。3,600＋4,250＋4,600＝12,450円で合っている</td></tr>
+        <tr><td><b>課題2：12月だけ合計</b><br>日付が2026-12-01〜2026-12-31の範囲内の売上だけ合計</td><td><code>=SUMIFS(E2:E100,D2:D100,"&gt;="&amp;DATE(2026,12,1),D2:D100,"&lt;"&amp;DATE(2027,1,1))</code>。日付をDATE関数で指定し、上限を「2027年1月1日より前」にした</td><td><code>=SUMIFS(D:D,E:E,"&gt;=2026/12/1",E:E,"&lt;=2026/12/31")</code>。日付を文字列で指定し、上限を「2026/12/31以下」にした。別解としてSUMPRODUCT＋MONTH／YEARも提示</td><td>どちらも12月の合計としては正しい。堅いのはChatGPTの書き方（DATE関数なら文字列と間違えにくく、「2027/1/1より前」なら12月31日に時刻が付いていても漏れない）</td></tr>
+      </table>
+    </div>
+
+    <h2>課題2で分かれた書き方の違い</h2>
+    <h3>ChatGPT：DATE関数＋「2027年1月1日より前」</h3>
+    <pre><code>=SUMIFS(E2:E100,D2:D100,"&gt;="&amp;DATE(2026,12,1),D2:D100,"&lt;"&amp;DATE(2027,1,1))</code></pre>
+    <p>日付をDATE関数で作っているので、文字列と間違える心配がありません。上限を「2027年1月1日より前」にしているので、12月31日のセルに時刻が付いていても（例：2026/12/31 15:00）、漏れなく集計できます。ChatGPTの回答には「この条件なら、12月31日の売上も漏れなく集計できます」と書かれていました。</p>
+    <h3>Claude：「2026/12/31以下」の文字列指定</h3>
+    <pre><code>=SUMIFS(D:D,E:E,"&gt;=2026/12/1",E:E,"&lt;=2026/12/31")</code></pre>
+    <p>日付を「2026/12/1」のような文字列で指定しています。日付がExcelの日付として入っていれば動きますが、日付が文字列（"2026/12/1"と打っただけのテキスト）の場合は条件に一致しないことがあります。また「2026/12/31以下」は、12月31日に時刻が付いていると漏れる場合があります。Claudeの回答にはこの注意点が書かれていて、日付が数値かどうかを <code>ISNUMBER</code> で確かめるよう助言がありました。別解の <code>=SUMPRODUCT((MONTH(E2:E100)=12)*(YEAR(E2:E100)=2026)*D2:D100)</code> も提示されましたが、こちらは月だけ見ると2025年12月も拾うため、YEAR条件を入れる必要があります。</p>
+
+    <h2>列の重なりにも注意</h2>
+    <p>今回の課題には、もう1つ落とし穴がありました。課題1ではD列を金額に使い、課題2ではD列を日付に使っていて、列が重なっていたのです。両方ともこの重なりに気づいて、列を並べ替えて回答しました。ChatGPTは「D列が日付、E列が金額という配置にするのが分かりやすい」と明記し、Claudeは「Q1でD列を金額に使ったので日付はE列にあるものとして回答」と整理しました。AIにExcelの関数を聞くときは、列の配置をはっきり書いたほうが、答えがぶれにくくなります。</p>
+
+    <h2>ChatGPTの回答（全文）</h2>
+    <div class="answer">
+      <h3>課題1への回答</h3>
+      <p>Excelでは、D列に「単価×数量」の計算式を入れ、最後にSUM関数で合計を出せます。</p>
+      <p>① D列に各商品の金額を計算する関数 — D2セルに次の関数を入力します。</p>
+      <pre><code>=B2*C2</code></pre>
+      <p>その後、D2セルの右下の小さな四角を下方向にドラッグすると、ほかの行にも自動で計算式がコピーされます。</p>
+      <p>② 合計金額を計算する関数 — 例えば、D2～D4に各商品の金額が入っている場合、D5に次の関数を入力します。</p>
+      <pre><code>=SUM(D2:D4)</code></pre>
+      <p>③ 計算結果の例 — 商品A 1,200円 3 3,600円／商品B 850円 5 4,250円／商品C 2,300円 2 4,600円／合計 12,450円</p>
+      <p>④ 使用する関数まとめ — D2 <code>=B2*C2</code>、D3 <code>=B3*C3</code>、D4 <code>=B4*C4</code>、D5 <code>=SUM(D2:D4)</code>。</p>
+      <p>ポイント：* は掛け算を意味します。SUM は指定した範囲の合計を計算します。円表示にしたい場合は、セルの書式設定で「通貨」または「桁区切りスタイル」を選ぶと見やすくなります。これで商品が増えても簡単に金額と合計を計算できます！</p>
+      <h3>課題2への回答</h3>
+      <p>2026年12月の売上だけを合計するには、SUMIFS関数を使います。ただし、今回はD列が日付、E列が金額という配置にするのが分かりやすいです（先ほどの金額列DをE列に変更した場合）。</p>
+      <pre><code>=SUMIFS(E2:E100,D2:D100,"&gt;="&amp;DATE(2026,12,1),D2:D100,"&lt;"&amp;DATE(2027,1,1))</code></pre>
+      <p>関数の意味：E2:E100は合計する売上金額、D2:D100は日付が入力されている範囲、">="&amp;DATE(2026,12,1)は2026年12月1日以降、"&lt;"&amp;DATE(2027,1,1)は2027年1月1日より前。この条件なら、12月31日の売上も漏れなく集計できます。</p>
+      <p>ポイント：SUMIFS は複数の条件に合う数値だけを合計する関数です。日付はExcelで認識される日付形式で入力してください。年や月を変更すれば、ほかの月の売上集計にも使えます。ちなみに、D列が日付、E列が金額という配置なら、この関数だけで2026年12月の売上合計を自動集計できます。</p>
+    </div>
+
+    <h2>Claudeの回答（全文）</h2>
+    <div class="answer">
+      <h3>課題1への回答</h3>
+      <p>D2セルに <code>=B2*C2</code> を入れて下にコピー（D3は <code>=B3*C3</code>、D4は <code>=B4*C4</code>）。合計は <code>=SUM(D2:D4)</code> で12,450円。検算：1,200×3＝3,600、850×5＝4,250、2,300×2＝4,600、合計3,600＋4,250＋4,600＝12,450円。D列を作りたくない場合は <code>=SUMPRODUCT(B2:B4,C2:C4)</code> で同じ12,450円。</p>
+      <h3>課題2への回答</h3>
+      <p>前提の整理として、Q1でD列を金額に使ったので日付はE列にあるものとして回答。<code>=SUMIFS(D:D,E:E,"&gt;=2026/12/1",E:E,"&lt;=2026/12/31")</code>。注意点として、日付が文字列（"2026/12/1"と打っただけのテキスト）の場合は条件に一致しないため、日付が数値として入っているか <code>ISNUMBER(E2)</code> で確認すること。別解として <code>=SUMPRODUCT((MONTH(E2:E100)=12)*(YEAR(E2:E100)=2026)*D2:D100)</code>。月だけ見ると2025年12月も拾うためYEAR条件を入れる。</p>
+    </div>
+
+    <h2>検証の範囲</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+        <tr><td><b>課題1（金額と合計）</b></td><td>両AIの関数と計算結果（12,450円）を検算して正しいことを確認</td><td>実際のExcelでの実行（関数と計算は手計算で検算。Excelでの貼り付け実行は未検証）</td></tr>
+        <tr><td><b>課題2（12月だけ合計）</b></td><td>両AIのSUMIFSの条件式を読み比べ、日付の扱いの違いを確認</td><td>実際のExcelでの実行（日付が文字列の場合の挙動は、Excelでの実行は未検証。仕様上の注意として記載）</td></tr>
+        <tr><td><b>所要時間</b></td><td>ChatGPTは各20秒以内（目安）、Claudeは即答</td><td>ChatGPTの正確な秒数（送信から完了確認までの目安のみ）</td></tr>
+      </table>
+    </div>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>簡単な計算なら、どちらのAIも正解する。違いが出るのは、日付のような「条件の書き方」。</b>ChatGPTは説明と表が丁寧で、DATE関数を使った堅い書き方をした。Claudeは別解と注意点まで付けてきた。どちらを使うにしても、<b>答えをもらったら計算結果だけは自分の手で検算し、日付の条件は「文字列か数値か」と「12月31日の時刻」を確かめてください。</b></p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>アフィリエイトリンクはありません：</b>この記事にアフィリエイトリンクは含まれていません。</li>
+      <li><b>Excelでの実行は未検証です：</b>関数と計算結果は手計算で検算していますが、実際のExcelに貼り付けての実行はしていません。使う前に、自分のExcelで結果を確かめてください。</li>
+      <li><b>所要時間について：</b>ChatGPTの所要時間は「各20秒以内（目安）」で、正確な秒数は計測していません。Claudeはセッション内のため即答（数秒）です。</li>
+      <li><b>列の配置について：</b>課題文ではD列を金額と日付の両方に使っており、列が重なっていました。両AIとも列を並べ替えて回答しています。記事の関数は、その並べ替え後の配置にもとづきます。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day16-ai-make-table.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに表を作らせる：ChatGPTとClaude、合計と並べ替えの正確さを比べた</a> — 表と計算の実測つながり</li>
+        <li><a href="day23-ai-slide-outline.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIでスライド構成を作る：ChatGPTとClaude、話の組み立て方の違い</a> — 数字のズレを見つけた回</li>
+        <li><a href="day19-ai-proofreading-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い</a> — 仕込んだ点の比べ表</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>

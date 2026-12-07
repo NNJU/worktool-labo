@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料QRコード作成ツール比較：商用利用と有効期限の落とし穴｜ワークツール試し隊</title>
+<meta name="description" content="QRCode Monkey・goQR.me・The QR Code Generatorの無料条件を公式ページで確認。無料トライアルの動的コードが無効化される落とし穴、静的コードの直せなさ、ロゴ・色のやりすぎを整理。goQR.meの無料APIで実際にQRコードを作って読み取りまで検証。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a; --purple:#7c3aed; --pink:#db2777;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(124,58,237,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#7c3aed;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--purple),var(--pink))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#ede9fe;color:#5b21b6;font-weight:800}
+  td.num{color:#7c3aed;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .qrbox{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .qrbox img{width:220px;height:220px;image-rendering:pixelated}
+  .qrbox p{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第31弾</span>
+    <h1>無料QRコード作成ツール比較：商用利用と有効期限の落とし穴</h1>
+    <p class="meta">第31弾 / 仕事効率化サービス / 検証日：2026-12-07</p>
+
+    <p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。QRCode Monkey・goQR.me・The QR Code Generatorの無料条件は、各サービスの公式ページで2026-12-07に確認しています。goQR.meについては無料APIでQRコードを実際に作り、読み取りまで検証しました。QRCode MonkeyとThe QR Code Generatorは公式ページの確認のみで、画面での生成操作は今回していません。有料プランの価格は変動するため断定しません。</p>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：変わらないURLなら、無料の静的QRコードで十分。後から変えたいなら、動的コードが2個まで無料のThe QR Code Generatorが候補。</b>3サービスとも、静的なQRコードは登録なし・無料で作れます。違いは「後から差し替えられるか」と「動的コードの無料枠」です。<b>一番の落とし穴は「無料トライアル」の動的コードで、試用期間が終わって有料にしないとコードが無効化されるサービスがあることです。</b>印刷物に載せる前に、無料の条件を「期限・商用利用・変更可否」の3点で確かめてください。</p>
+    </div>
+
+    <h2>無料の条件を3点で比べる</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>サービス</th><th>期限（無料コード）</th><th>商用利用</th><th>変更可否（後から差し替え）</th></tr>
+        <tr><td><b>QRCode Monkey</b></td><td>期限なし（公式ページの表示）</td><td>可（公式ページの表示）</td><td>不可。静的コードのみ無料。編集・スキャン計測は別サービスの有料プランへ誘導される</td></tr>
+        <tr><td><b>goQR.me</b></td><td>期限なし（静的コード）</td><td>可（公式ページの表示）</td><td>不可。静的コードのみ無料。動的コード・スキャン計測は別サービスの有料プラン（QR-Server）になる</td></tr>
+        <tr><td><b>The QR Code Generator（TQRCG）</b></td><td>期限なし（静的コード・動的2個とも公式ページの表示）</td><td>公式ページに商用利用の明記は確認できず（静的コードは無料・無制限の表示）</td><td>動的コードが2個まで無料。静的コードは登録なしで作れる。ロゴ追加は登録が必要</td></tr>
+      </table>
+    </div>
+    <p>「無料」と書いてあっても、無料なのが「静的コード」なのか「動的コードの試用期間」なのかで意味がまったく違います。上の表の3点だけは、使う前に公式ページで確かめてください。</p>
+
+    <h2>実際に作ってみた：goQR.meの無料API</h2>
+    <div class="qrbox">
+      <img src="assets/day31-qr-goqr.png" alt="goQR.meの無料APIで作成したワークツール試し隊トップページのQRコード">
+      <p>goQR.meの無料APIで実際に作ったQRコード（当サイトのトップページへ）。登録なし・無料で作成し、読み取りAPIでURLが正しく入っていることを確認済み（2026-12-07）。</p>
+    </div>
+    <p>goQR.meは登録なしで使える無料APIがあり、URLを渡すだけでQRコードの画像が返ってきます。今回は当サイトのトップページ（https://nnju.github.io/worktool-labo/）のQRコードを400×400pxのPNGで作成し、読み取りAPIでデコードして、URLが正しく入っていることを確認しました。ブラウザ画面での操作は今回していませんが、公式ページによれば画面からも同じように作れて、PNG／JPEG／GIF／SVG／EPS／PDFでダウンロードできます。色や誤り訂正レベルの指定もできます。</p>
+
+    <h2>3サービスの無料枠の違い</h2>
+    <h3>1. QRCode Monkey：デザインの自由度が高い無料の静的コード</h3>
+    <p>公式ページによれば、静的QRコードは100%無料で、商用利用も可、有効期限なし、スキャン回数無制限、アカウント不要です。ロゴ（2MBまで）、色、形（目・本体の形）を変えられ、PNG／SVG／PDF／EPSでダウンロードできます。ただし作ったコードは静的で、内容は後から変えられません。スキャン数の計測や編集が必要な場合は、別サービス「QR Code Generator PRO」（有料トライアルあり）に誘導されます。なお、ダウンロード時にサインアップの広告が出る場合があるとの指摘も比較記事にあります。</p>
+    <h3>2. goQR.me：登録なし・商用可・形式が一番多い</h3>
+    <p>公式ページによれば、無料・登録なし・商用利用可で、PNG／JPEG／GIF／SVG／EPS／PDFの6形式でダウンロードできます。URL・テキスト・SMS・vCard・Wi-Fi・連絡先・カレンダーなど、作れるコードの種類が多いのも特徴です。動的コードとスキャン計測は別サービスのQR-Server（有料・年額）になります。今回は無料APIでの生成と読み取りまで実測しました。</p>
+    <h3>3. The QR Code Generator（TQRCG）：動的コードが2個まで無料</h3>
+    <p>公式ページによれば、静的QRコードは無料・無制限で、アカウント登録なしで作れます（PNG／SVG、100〜2000px）。さらに動的QRコードが2個まで無料で、期限なしとされています。動的コードの無料枠がある点が、他の2サービスとの一番の違いです。ただし動的コードの作成にはアカウント登録が必要で、ロゴの追加もダッシュボード登録が必要です。今回は公式ページの確認のみで、動的コードの実際の作成はしていません。</p>
+
+    <h2>落とし穴3つ</h2>
+    <h3>1. 「無料トライアル」の動的コードは、期限が切れると無効化されることがある</h3>
+    <p>「無料で作れる」と「無料トライアル」は別物です。動的コードの無料トライアルは、試用期間が終わって有料プランにしないと、コードが無効化されるサービスがあります（QR Code Generator PRO系は、トライアル終了後にアップグレードしないと動的コードが無効化されると比較記事で指摘されています）。チラシや名刺など、刷り直しが大変な印刷物に載せたコードが、ある日突然読めなくなるおそれがあります。動的コードを使うなら、無料枠が「試用期間付き」か「ずっと無料」かを公式ページで確かめてください。TQRCGの動的2個は「無料・期限なし」と公式ページに書かれています。</p>
+    <h3>2. 無料の静的コードは、印刷した後に直せない</h3>
+    <p>静的コードは、URLなどの情報がコード自体に直接入っています。だから期限がなく、サーバーも介さない代わりに、作ったあとで内容を変えることはできません。URLを1文字でも間違えたら刷り直しです。印刷物に載せる前に、URLを2回確認し、スマホで読み取りテストをしてから印刷してください。</p>
+    <h3>3. ロゴや色のカスタマイズは無料でも、やりすぎると読めなくなる</h3>
+    <p>ロゴや色の変更は、無料枠でもできるサービスが多いですが、やりすぎると読み取れなくなります。公式ページの助言は「濃い色のコードに薄い背景」「ロゴは小さめに」「印刷前に必ずスキャンテスト」です。特に薄い色やグラデーションは、読み取りが不安定になりやすいので避けたほうが無難です。QRCode Monkeyの公式ページによれば、ロゴはコードの最大30%までなら読み取りが保たれるとされています。</p>
+
+    <h2>検証の範囲</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+        <tr><td><b>goQR.me</b></td><td>無料APIでQRコードを実際に生成し、読み取りAPIでURLが正しいことを確認（登録なし）</td><td>ブラウザ画面での操作手順（API経由のため画面操作は未検証）</td></tr>
+        <tr><td><b>QRCode Monkey</b></td><td>公式ページの無料条件（商用可・期限なし・スキャン無制限・静的のみ）を全文確認</td><td>ブラウザ画面での実際の生成操作（今回はページ確認のみ）</td></tr>
+        <tr><td><b>TQRCG</b></td><td>公式ページの無料条件（静的無制限・動的2個無料・期限なし）を確認</td><td>動的コード2個の実際の作成（アカウント登録が必要なため今回は未検証）</td></tr>
+        <tr><td><b>有料プランの価格</b></td><td>比較記事の表示として確認（QR-Serverは年額60ユーロ〜等）</td><td>各サービスの最新の料金ページの全確認（価格は変動するため記事では断定しない）</td></tr>
+      </table>
+    </div>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>変わらないURLなら、無料の静的コードで十分。後から変えたいなら、動的コードが2個まで無料のThe QR Code Generatorが候補。</b>QRCode Monkeyはデザインの自由度、goQR.meは形式の多さとAPI、TQRCGは動的コードの無料枠が、それぞれの強みです。どれを選ぶにしても、印刷前に「期限・商用利用・変更可否」の3点と、スマホでの読み取りテストだけは忘れないでください。</p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>アフィリエイトリンクはありません：</b>この記事にアフィリエイトリンクは含まれていません。</li>
+      <li><b>価格は断定しません：</b>有料プランの価格は変動するため、記事では断定しません。比較記事の表示として紹介した金額（QR-Server年額60ユーロ〜等）は、確認時点の表示です。</li>
+      <li><b>動的コードの無効化について：</b>トライアル終了後の無効化は、QR Code Generator PRO系の比較記事の指摘にもとづく一般論で、特定サービスの断定ではありません。サービスによって扱いが違うため、使う前に公式ページで確かめてください。</li>
+      <li><b>QRCode Monkey・TQRCGの操作について：</b>今回は公式ページの確認のみで、画面での生成操作は実測していません。goQR.meのみ、無料APIでの生成と読み取りまで実測しています。</li>
+      <li><b>商用利用について：</b>TQRCGの公式ページには、商用利用の可否の明記を確認できませんでした。商用で使う場合は、利用規約を別に確かめてください。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day17-free-pdf-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料PDFツール比較：結合・分割・圧縮で使えた／使えなかった例</a> — 無料ツールの落とし穴つながり</li>
+        <li><a href="day25-free-screen-recorder.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料の画面録画・キャプチャ比較：時間制限と透かしに注意</a> — 無料枠の制限の見方</li>
+        <li><a href="day21-password-manager-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">パスワード管理の始め方：無料ツールとブラウザ内蔵、移行の手間を比べた</a> — 無料ツールの選び方</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
