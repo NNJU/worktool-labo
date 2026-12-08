@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIで英文メールを書く：ChatGPTとClaude、丁寧さと自然さの違い｜ワークツール試し隊</title>
+<meta name="description" content="同じ英文メールの課題をChatGPT（ゲスト利用）とClaudeに出して実測。ChatGPTは約60語で短く読みやすいが理由と代替日程なし、Claudeは100語で理由と代替日程つき。違いは丁寧さの量ではなく、相手が返信しやすい情報が入っているかどうか。両方の回答の全文付き。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#e0f2fe;color:#075985;font-weight:800}
+  td.num{color:#0284c7;font-weight:800}
+  .answer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .answer h3{margin-top:0}
+  .answer p:last-child{margin-bottom:0}
+  .answer .en{color:var(--ink)}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第33弾</span>
+    <h1>AIで英文メールを書く：ChatGPTとClaude、丁寧さと自然さの違い</h1>
+    <p class="meta">第33弾 / AIツール / 検証日：2026-12-08</p>
+
+    <p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。ChatGPT（ゲスト利用・ログインなし、ブラウザ経由）とClaude（セッション内）に同じプロンプトを出し、2026-12-08に実測しました。両方の回答を1文ずつ読み、丁寧さの表現・不自然な言い回し・条件の3点で検算しています。実際の取引先への送信はしていません。ChatGPTの所要時間は約20秒以内（送信から完了確認までの目安）で、正確な秒数は計測していません。Claudeはセッション内のため即答（数秒）です。</p>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：英文メールは、丁寧にすることより、相手が返信しやすい情報を入れることのほうが大事。</b>同じ課題（明日の午後2時の会議を来週に延期してほしいと取引先に頼むメール、120語以内）をChatGPTとClaudeに出しました。ChatGPTは約60語で短く読みやすいが、延期の理由がなく、代替日程も相手任せでした。Claudeは100語で、延期の理由と「来週の火曜か水曜の午後なら空いています」という代替日程を入れました。<b>違いが出たのは丁寧さの「量」ではなく、理由と代替日程を入れるかどうかでした。</b>AIに英文メールを書かせるときは、「理由」と「代替日程」を入れるよう一言つけ足すと、そのまま送れるメールになります。</p>
+    </div>
+
+    <h2>課題と結果の比べ表</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>比べる点</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th><th>検算</th></tr>
+        <tr><td><b>語数</b></td><td>本文約60語</td><td>本文100語</td><td class="num">両方とも120語以内の条件を満たす</td></tr>
+        <tr><td><b>延期の理由</b></td><td>書かれていない。「postpone」と頼むだけ</td><td>「An urgent matter has come up on our end（急な用事が入った）」と一文入れた</td><td>理由がないと、相手が理由を聞き返してくる可能性がある</td></tr>
+        <tr><td><b>代替日程</b></td><td>提示なし。「Please let me know what day and time would work best for you」と相手に聞く形</td><td>「I'm free any time next Tuesday or Wednesday afternoon」と提示したうえで、相手の都合に合わせると書いた</td><td>代替案があるほうが、相手の手間が少なく、そのまま送りやすい</td></tr>
+        <tr><td><b>丁寧さの表現</b></td><td>「I would appreciate your flexibility（ご理解・ご対応に感謝します）」を追加</td><td>「I apologize for the short notice（直前の連絡をお詫びします）」と謝罪を入れた</td><td>両方とも would／could を使った依頼文、apologize、thank you を使う。どちらも丁寧</td></tr>
+        <tr><td><b>時刻の書き方</b></td><td>「2:00 PM」</td><td>「2 p.m.」</td><td>どちらも自然な書き方</td></tr>
+      </table>
+    </div>
+
+    <h2>「丁寧すぎて逆に変」だったか</h2>
+    <p>今回の2通に、明らかな不自然さや失礼な表現はありませんでした。ChatGPTの「I would appreciate your flexibility」は、延期を頼む側が相手の「柔軟さ」に感謝する表現で、言い方としては自然です。Claudeの「I apologize for the short notice」も、直前の連絡への謝罪として自然です。</p>
+    <p>「丁寧すぎて逆に変」になるのは、丁寧な言い回しを重ねすぎて、何をお願いしているのかが分かりにくくなったときです。今回の2通はどちらも、丁寧さは十分で、文面も短くまとまっています。違いが出たのは丁寧さの量ではなく、「理由」と「代替日程」という情報が入っているかどうかでした。</p>
+
+    <h2>そのまま送れるメールにするコツ</h2>
+    <p>AIに英文メールを書かせるときは、プロンプトに次の3つを入れてください。</p>
+    <ul>
+      <li><b>延期・依頼の理由を一文入れる：</b>「急な用事が入った」「社内の都合で」など、理由が一文あるだけで相手の納得感が違います。理由がないと、相手が理由を聞き返してきます。</li>
+      <li><b>代替日程を2つ出す：</b>「来週の火曜か水曜の午後」など、具体的な候補を2つ出すと、相手は「どちらか選ぶだけ」になります。「いつがいいですか」と相手任せにすると、相手の手間が増えます。</li>
+      <li><b>謝罪は「直前の連絡」に対して入れる：</b>「I apologize for the short notice」のように、何に対して謝っているのかをはっきり書くと、丁寧さが伝わりやすくなります。</li>
+    </ul>
+    <p>今回のプロンプトは「Keep it polite and under 120 words」だけで、理由や代替日程の指示はありませんでした。ChatGPTは指示通りに短く丁寧なメールを書き、Claudeは指示になくても理由と代替日程を補いました。AIに頼むときは、「何を入れてほしいか」を先に書くのが確実です。</p>
+
+    <h2>ChatGPTの回答（全文）</h2>
+    <div class="answer">
+      <p class="en">Subject: Request to Reschedule Tomorrow's Meeting</p>
+      <p class="en">Dear [Client's Name],</p>
+      <p class="en">I hope you are doing well.</p>
+      <p class="en">I'm writing to ask if we could postpone our meeting scheduled for tomorrow at 2:00 PM to sometime next week.</p>
+      <p class="en">I apologize for any inconvenience this may cause and would appreciate your flexibility. Please let me know what day and time would work best for you.</p>
+      <p class="en">Thank you for your understanding.</p>
+      <p class="en">Best regards,<br>[Your Name]</p>
+    </div>
+
+    <h2>Claudeの回答（全文）</h2>
+    <div class="answer">
+      <p class="en">Subject: Request to Reschedule Tomorrow's Meeting</p>
+      <p class="en">Dear Mr. Tanaka,</p>
+      <p class="en">I hope you're doing well. I'm writing to ask if we could please move our meeting scheduled for tomorrow at 2 p.m. to sometime next week. An urgent matter has come up on our end, and I'd like to make sure we have enough time to discuss everything properly.</p>
+      <p class="en">I'm free any time next Tuesday or Wednesday afternoon, but I'm happy to work around your schedule. Please let me know what suits you best.</p>
+      <p class="en">I apologize for the short notice and any inconvenience this may cause. Thank you very much for your understanding.</p>
+      <p class="en">Best regards,<br>[Your Name]</p>
+    </div>
+
+    <h2>検証の範囲</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+        <tr><td><b>ChatGPTの回答</b></td><td>ゲスト利用で同じプロンプトを送信し、回答全文を取得（約20秒以内）</td><td>ゲストチャットの正確な秒数（送信後20秒待った時点で完了を確認した目安のみ）</td></tr>
+        <tr><td><b>Claudeの回答</b></td><td>セッション内で同じプロンプトに回答（ChatGPTの回答を見る前に作成）</td><td>—</td></tr>
+        <tr><td><b>丁寧さ・自然さの比べ</b></td><td>両方の回答を1文ずつ読み、丁寧さの表現・不自然な言い回し・条件の3点で検算</td><td>実際の取引先への送信（今回は検証のみ。送信はしていない）</td></tr>
+        <tr><td><b>語数</b></td><td>両方の本文の語数を数えた（ChatGPT約60語、Claude 100語）</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>丁寧さは両方とも十分。違いは、理由と代替日程が入っているかどうか。</b>ChatGPTは短くて読みやすいが、理由と代替日程がないため、そのまま送ると相手が聞き返してくる可能性がある。Claudeは理由と代替日程を入れたため、相手の手間が少なく、そのまま送りやすい。<b>AIに英文メールを書かせるときは、「理由」と「代替日程」を入れるよう一言つけ足してください。</b></p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>アフィリエイトリンクはありません：</b>この記事にアフィリエイトリンクは含まれていません。</li>
+      <li><b>「ChatGPTのメールが悪い」とは書きません：</b>短くて読みやすい点は評価し、「理由と代替日程がないため、そのまま送ると聞き返される可能性がある」という書き方にしています。</li>
+      <li><b>実際の取引先への送信はしていません：</b>今回は検証のみです。送る前に、宛名・日程・社名を自分の内容に置き換えてください。</li>
+      <li><b>所要時間について：</b>ChatGPTの所要時間は「約20秒以内（目安）」で、正確な秒数は計測していません。Claudeはセッション内のため即答（数秒）です。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day27-keigo-email-3-levels.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIで敬語メールを3段階に：丁寧さの調整と、直しが必要な場所</a> — 日本語メールの丁寧さ比べ</li>
+        <li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト：メール・要約・言い換えで使える／使えないの境界</a> — メール・要約・言い換えの実測</li>
+        <li><a href="day19-ai-proofreading-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AI校正テスト：誤字脱字と読みやすさ、ChatGPTとClaudeの直し方の違い</a> — 仕込んだ点の比べ表</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
