@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料オンラインホワイトボード比較：付箋・共有・保存のしやすさ｜ワークツール試し隊</title>
+<meta name="description" content="Miro・Mural・FigJamの無料条件を公式料金ページで確認。無料プランは3社とも編集できるボードは3枚まで。違いは外の人の入れ方と進行機能。ログイン不要のExcalidrawは実際に試して付箋・保存・共有リンクまで検証。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a; --purple:#7c3aed; --pink:#db2777;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(124,58,237,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#7c3aed;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--purple),var(--pink))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+  th{white-space:nowrap}
+  td:first-child{white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  th{background:#ede9fe;color:#5b21b6;font-weight:800}
+  td.num{color:#7c3aed;font-weight:800}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+
+  <main>
+    <span class="badge">第35弾</span>
+    <h1>無料オンラインホワイトボード比較：付箋・共有・保存のしやすさ</h1>
+    <p class="meta">第35弾 / 仕事効率化サービス / 検証日：2026-12-09</p>
+
+    <p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。Miro・Mural・FigJamの無料条件は、各サービスの公式料金ページで2026-12-09に確認しています。3サービスの画面操作は、アカウント作成が必要なため今回は実測していません。代わりにログイン不要のExcalidrawを同日に実際に試し、付箋の配置・保存・共有リンクまで検証しました。有料プランの価格は米ドル表示で変動するため断定しません。</p>
+
+    <h2>結論</h2>
+    <div class="panel">
+      <p><b>結論：無料プランは3社とも、編集できるボードは「3枚まで」が壁。</b>違いは「外の人をどう入れるか」と「進行機能が無料かどうか」です。Muralはビジターが無料で無制限、タイマー・投票・プライベートモードも無料で全部入り。Miroは無料プランにゲスト枠がなく、招待した人が自動でメンバーになります。FigJamはFigmaを使っている人なら下書き無制限が強みです。<b>1人でアイデア出しだけなら、ログイン不要のExcalidrawでも十分です。</b>使う前に、無料の壁を「枚数・外の人・進行機能・保存」の4点で確かめてください。</p>
+    </div>
+
+    <h2>無料の条件を4点で比べる</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>サービス</th><th>編集できるボード数</th><th>外の人</th><th>進行機能（タイマー・投票）</th><th>保存・履歴</th></tr>
+        <tr><td><b>Miro Free</b></td><td>3枚まで（編集可）。メンバーは無制限</td><td>ゲスト・ビジターの役割なし。招待した人は自動でメンバーになる</td><td>タイマー・投票・プライベートモードはStarterから</td><td>ボードの書き出しは低解像度のみ。AIクレジットは月10</td></tr>
+        <tr><td><b>Mural Free</b></td><td>アクティブなミューラル3枚まで。メンバーも無制限</td><td>ビジターは無料で無制限。ゲストも有料プランで招待できる</td><td>タイマー・投票・プライベートモード・進行役ロックなど、進行機能は全プランに含まれる</td><td>ワークスペースは1個、部屋は公開のみ</td></tr>
+        <tr><td><b>FigJam Starter</b></td><td>チームフォルダのFigJamファイルは3個まで。下書きは無制限</td><td>下書きは閲覧のみで共有できる。共同編集はチームフォルダの3ファイルが中心</td><td>タイマーは無料でも使える。投票・オープンセッション・音声は有料</td><td>バージョン履歴は30日。AIクレジットは1日150・月500まで</td></tr>
+        <tr><td><b>Excalidraw（番外編）</b></td><td>枚数の上限なし（ブラウザに保存）</td><td>共有リンクはログインなしで作れる（読み取り専用）。ライブ共同編集の開始もログイン不要</td><td>タイマー・投票などの進行機能はない</td><td>保存はブラウザのローカル保存（再読み込み後も残る）。PNG書き出し可</td></tr>
+      </table>
+    </div>
+    <p>「無料」と書いてあっても、無料なのが「ずっと使えるプラン」なのか「試用期間」なのか、そして「何枚まで」「誰を呼べるか」で意味がまったく違います。上の表の4点だけは、使う前に公式ページで確かめてください。</p>
+
+    <h2>実際に試してみた：ログイン不要のExcalidraw</h2>
+    <p>Excalidraw（https://excalidraw.com/）は、ログインなしで使えるオンラインホワイトボードです。2026-12-09に実際に試しました。</p>
+    <ul>
+      <li><b>ログインなしでキャンバスが開く：</b>ページを開くと、ログイン画面や登録を挟まず直接キャンバスが表示されました。「Sign in」ボタンはありますが、使う必要はありませんでした。</li>
+      <li><b>付箋と図形を置けた：</b>黄色の付箋（Sticky note）に「テスト付箋」と入力し、長方形に「図形テスト」と入力しました。付箋には自動で日付（9 Dec）も表示されました。</li>
+      <li><b>保存はブラウザに自動で残る：</b>ページを再読み込みしても、付箋と長方形の両方が残っていました。基本の保存はブラウザのローカル保存です。「Save to disk」でファイルに保存したり、「Shareable link」で共有リンクを作ったりもできます。</li>
+      <li><b>PNG書き出し：</b>「Export image...」から書き出しダイアログを開き、PNG形式・スケール1x・背景ありで、付箋と図形の両方を含むプレビュー（779×744px）が生成されました。「Copy PNG to clipboard」は成功しました。ただし「Export to PNG」のファイル保存ダイアログは、今回のブラウザ環境の制限で開かず、PNGファイルのダウンロード完了までは確認できませんでした。これはExcalidrawがログインを求めたのではなく、ブラウザ環境側の制限です。</li>
+      <li><b>共有リンク：</b>「Share」→「Shareable link」→「Export to Link」を押すと、ログインやアカウント登録の要求なしに読み取り専用リンクが生成されました（End-to-end encryptedの表示あり）。ライブ共同編集の開始も、ログインを求められませんでした。</li>
+    </ul>
+    <p>Excalidraw+への保存だけが、アカウント／有料プラン寄りの別ルートです。チームで使う本格派のホワイトボードではありませんが、1人でアイデアを広げるだけなら、登録なしでここまでできるのは便利です。</p>
+
+    <h2>3サービスの無料枠の違い</h2>
+    <h3>1. Miro Free：メンバー無制限だが、3枚の壁とゲストなしが分かれ目</h3>
+    <p>公式料金ページによれば、無料プランはメンバー無制限で、編集できるボードは3枚まで、AIクレジットは月10です。テンプレートや図形・表・タイムラインなどの基本機能は使えます。ただし無料プランにはゲスト・ビジターの役割がなく、招待した人は自動でメンバーになります。無料プランのボードはチーム全員に見えるため、見せたいボードだけを絞ることもできません。タイマー・投票・プライベートモードなどの進行機能はStarter（年額払いで8ドル／メンバー／月）からで、ボードの書き出しも低解像度のみです。1人で使うか、少人数で3枚に収まるなら無料で十分ですが、社外の人を呼ぶ会議には向きません。</p>
+    <h3>2. Mural Free：進行機能が無料で全部入り、ビジターも無制限</h3>
+    <p>公式料金ページによれば、無料プランはアクティブなミューラル3枚まで、メンバーもビジターも無制限です。タイマー・投票・プライベートモード・進行役ロック・レーザーポインターなどのFacilitation Superpowersは、全プランに含まれます。つまり、無料でも会議の進行役として必要な機能はそろっています。制限は、ワークスペースが1個で、部屋が公開のみなことと、編集できるミューラルが3枚までなことです。Team+は年額払いで9.99ドル／メンバー／月で、部屋を非公開にしたりゲストを招待したりできるようになります。チームで会議を回すなら、無料枠の中では一番手軽です。</p>
+    <h3>3. FigJam Starter：Figmaを使っている人なら、下書き無制限が強み</h3>
+    <p>公式料金ページによれば、Starterは無料で、下書きは無制限、AIクレジットは1日150・月500まで、タイマーも使えます。チームフォルダのFigJamファイルは3個までで、バージョン履歴は30日です（3ファイルの上限はヘルプセンター・複数の比較記事による確認）。投票・オープンセッション・音声は有料プランからで、ProfessionalのCollabシートは年額払いで3ドル／月です。FigJamはFigmaの製品の一部で、単体では買えません。すでにFigmaを使っているチームなら、下書き無制限のFigJamは始めやすいですが、Figmaを使っていない人がホワイトボードだけのために入るには、3ファイルの壁が早めに効いてきます。</p>
+
+    <h2>落とし穴3つ</h2>
+    <h3>1. 「無料＝ずっと無料」でも、3枚の壁は3社共通</h3>
+    <p>3社とも無料プランは「ずっと使える」本物の無料プランで、試用期間ではありません。ただし編集できるボードは3枚までです。Miroは3枚を超えると古いボードが編集できなくなり、Muralはアクティブなミューラルが3枚まで、FigJamはチームフォルダのファイルが3個までです。4枚目を作る前に、古いボードを消すか、有料プランにするかを選ぶことになります。使い始める前に「3枚で足りるか」を確かめてください。</p>
+    <h3>2. 外の人を呼ぶと、有料になることがある</h3>
+    <p>社外の人を会議に呼ぶとき、Miroの無料プランにはゲスト枠がありません。招待した人は自動でメンバーになり、有料プランに上げたあとは席料の対象になります。Muralはビジターが無料で無制限なので、1回だけ参加する人には向いています。FigJamは下書きの閲覧共有はできますが、共同編集はチームフォルダの3ファイルが中心です。社外の人と一緒に使うなら、呼ぶ前に「ゲスト・ビジターの扱い」を公式ページで確かめてください。</p>
+    <h3>3. 保存・履歴の制限は、後から気づく</h3>
+    <p>無料プランの保存・履歴の制限は、使い始めたときには見えにくいものです。FigJamはバージョン履歴が30日までで、それより前の版には戻れません。Miroの無料プランはボードの書き出しが低解像度のみです。Excalidrawはブラウザのローカル保存なので、ブラウザのデータを消すと内容も消えます。大事なボードは、定期的にファイルやリンクで残しておくのが無難です。</p>
+
+    <h2>検証の範囲</h2>
+    <div class="tscroll">
+      <table>
+        <tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+        <tr><td><b>Miro Free</b></td><td>公式料金ページで無料条件（3枚・メンバー無制限・AI月10・ゲストなし・タイマー等は有料）を確認</td><td>ボード作成の画面操作（アカウント作成が必要なため今回は未検証）</td></tr>
+        <tr><td><b>Mural Free</b></td><td>公式料金ページで無料条件（3枚・メンバーとビジター無制限・進行機能は全プランに含まれる）を確認</td><td>ミューラル作成の画面操作（アカウント作成が必要なため今回は未検証）</td></tr>
+        <tr><td><b>FigJam Starter</b></td><td>公式料金ページで無料条件（下書き無制限・AIクレジット・タイマーあり）を確認。3ファイルの上限はヘルプセンター・複数の比較記事で確認</td><td>FigJamファイル作成の画面操作（アカウント作成が必要なため今回は未検証）</td></tr>
+        <tr><td><b>Excalidraw</b></td><td>ログインなしで付箋・図形の配置、再読み込み後の自動保存、PNG書き出しのプレビュー生成、共有リンクの生成まで実測</td><td>PNGファイルのダウンロード完了（今回のブラウザ環境で保存ダイアログが開かなかったため未確認。Excalidraw側のログイン要求ではない）</td></tr>
+        <tr><td><b>有料プランの価格</b></td><td>公式料金ページの表示として確認（Miro Starter 8ドル、Mural Team+ 9.99ドル、FigJam Collab 3ドル、いずれも年額払い・メンバー／月）</td><td>各サービスの最新の料金の全確認（価格は変動するため記事では断定しない）</td></tr>
+      </table>
+    </div>
+
+    <h2>判定</h2>
+    <div class="verdict"><p><b>1人でアイデア出しだけなら、ログイン不要のExcalidraw。チームで会議を回すなら、進行機能が無料のMural。Figmaをすでに使っているなら、下書き無制限のFigJam。</b>どれを選ぶにしても、無料の壁は「3枚」です。使い始める前に「枚数・外の人・進行機能・保存」の4点と、古いボードをどうするかを確かめてください。</p></div>
+
+    <h2>注記</h2>
+    <ul>
+      <li><b>アフィリエイトリンクはありません：</b>この記事にアフィリエイトリンクは含まれていません。</li>
+      <li><b>価格は断定しません：</b>有料プランの価格は米ドル表示で変動するため、記事では断定しません。紹介した金額（Miro Starter 8ドル、Mural Team+ 9.99ドル、FigJam Collab 3ドル）は、2026-12-09の確認時の公式料金ページの表示（年額払い・メンバー／月）です。</li>
+      <li><b>Miro・Mural・FigJamの操作について：</b>今回は公式ページの確認のみで、画面でのボード作成は実測していません。アカウント作成が必要なため、今回は実施しませんでした。</li>
+      <li><b>FigJamの3ファイルについて：</b>チームフォルダのFigJamファイルが3個までという上限は、ヘルプセンターと複数の比較記事による確認です。公式料金ページの取得内容だけでは上限の文言を確認できなかったため、出典を明記しています。</li>
+      <li><b>ExcalidrawのPNGダウンロードについて：</b>プレビューの生成とクリップボードへのコピーは成功しましたが、ファイルのダウンロード完了までは今回のブラウザ環境の制限で確認できませんでした。通常のブラウザでは「Export to PNG」から保存できる仕組みです。</li>
+    </ul>
+
+    <div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+      <h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+      <ul style="margin:0;padding-left:20px;color:#5d7285">
+        <li><a href="day17-free-pdf-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料PDFツール比較：結合・分割・圧縮で使えた／使えなかった例</a> — 無料ツールの落とし穴つながり</li>
+        <li><a href="day31-free-qr-code-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料QRコード作成ツール比較：商用利用と有効期限の落とし穴</a> — 無料枠の制限の見方</li>
+        <li><a href="day25-free-screen-recorder.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料の画面録画・キャプチャ比較：時間制限と透かしに注意</a> — 無料ツールの選び方</li>
+      </ul>
+    </div>
+
+    <div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+  </main>
+
+  <footer>
+    <p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+  </footer>
+</div>
+</body>
+</html>
