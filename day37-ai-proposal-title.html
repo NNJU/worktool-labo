@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIに企画書のタイトル案を作らせる：使える案と使えない案の分かれ目｜ワークツール試し隊</title>
+<meta name="description" content="社内のデスク環境改善を提案する企画書のタイトル案を、ChatGPT（ゲスト利用）とClaudeに同じ課題で10個ずつ出させて実測。両方ともそのまま使えたのは3個。数字に根拠がない案が多く、「快適度120％アップ」のような意味不明な数字も。数字の直し方3択付き。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.answer ol{margin:0;padding-left:24px;color:var(--ink)}
+.answer li{margin-bottom:8px}
+.answer li b{color:var(--ink)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+</header>
+
+<main>
+<span class="badge">第37弾</span>
+<h1>AIに企画書のタイトル案を作らせる：使える案と使えない案の分かれ目</h1>
+<p class="meta">第37弾 / AIツール / 検証日：2026-12-10</p>
+
+<p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。社内のデスク環境改善を提案する企画書のタイトル案を、ChatGPT（ゲスト利用・ログインなし）とClaude（セッション内）に同じ課題で10個ずつ出させて実測しました（2026-12-10）。両方のタイトル案20個の全文を記事に掲載しています。使える・使えないの判定は編集部の判断で、読者の企画書の内容によって使える案は変わります。</p>
+
+<h2>結論</h2>
+<div class="panel">
+<p><b>結論：AIにタイトル案を10個出させて、そのまま使えるのは3個。</b>ChatGPTもClaudeも、10個中3個だけがそのまま使える案でした。残りの7個は、数字に根拠がないか、内容が薄いかで、直しが必要です。違いは、ChatGPTは数字の仮置きを自分で注意書きした点、Claudeは予算・時間など「数えられる数字」を混ぜた点です。<b>タイトル案は「出させる」より「直す」作業が本体です。</b>10個出させて3個使うつもりで出させてください。</p>
+</div>
+
+<h2>課題と結果の比べ表</h2>
+<div class="tscroll">
+<table>
+<tr><th>項目</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th></tr>
+<tr><td><b>所要時間</b></td><td>約60秒以内</td><td>約20秒以内</td></tr>
+<tr><td><b>出てきた案</b></td><td>10個（条件の20文字以内は守られていた）</td><td>10個（条件の20文字以内は守られていた）</td></tr>
+<tr><td><b>そのまま使える案</b></td><td class="num">3個</td><td class="num">3個</td></tr>
+<tr><td><b>数字に根拠がない案</b></td><td>5個（20%・30%・15%・半減・120%）</td><td>4個（30%・1時間・半減・半分）</td></tr>
+<tr><td><b>数字の注意書き</b></td><td>あり（「数字や効果は仮設定です」と自分で補足）</td><td>なし</td></tr>
+<tr><td><b>数えられる数字</b></td><td>「5選」「1人1台」など2個</td><td>「3,000円」「1日10分」など2個</td></tr>
+</table>
+</div>
+<p>課題は両方に同じプロンプトで出しました。「社内のデスク環境改善を提案する企画書のタイトル案を10個出してください。条件：20文字以内、数字や具体的な効果を入れる、堅すぎない表現。」ChatGPTはゲスト利用でログインなし、Claudeはセッション内で直接実行しました。</p>
+
+<h2>使えた3個・使えなかった7個（ChatGPT）</h2>
+<h3>使えた3個</h3>
+<ul>
+<li><b>「働きやすさが変わる！デスク改革5選」：</b>「5選」は数えられる数字です。5つの施策を並べれば、タイトルがそのまま成立します。</li>
+<li><b>「デスク環境改善でムダ時間を削減！」：</b>数字なしで安全です。「ムダ時間」が何かはあいまいですが、タイトルとしては使えます。</li>
+<li><b>「1人1台から始めるデスク環境改革」：</b>数字ではありませんが、規模が具体的です。1人1台から始める、という進め方がタイトルから分かります。</li>
+</ul>
+<h3>使えなかった7個</h3>
+<ul>
+<li><b>「デスク改善で作業効率20％アップ！」「快適デスクで集中力を30％アップ」：</b>20%・30%に根拠がありません。企画書のタイトルにそのまま使うと、根拠のない数字を掲げることになります。</li>
+<li><b>「整理整頓で作業時間を15％短縮！」「デスク改善で仕事のストレス半減へ」：</b>同じく、15%・半減に根拠がありません。</li>
+<li><b>「小さな工夫で快適度120％アップ！」：</b>100%を超える数字で、意味が分かりません。何が120%なのか、説明できません。使えない見本です。</li>
+<li><b>「毎日の仕事が変わる！快適デスク計画」「デスクを変えて生産性アップ大作戦！」：</b>数字なしですが、内容が薄く、どの企画書にも使えてしまいます。そのままでは弱い案です。</li>
+</ul>
+<p>ChatGPTは回答の最後に、「数字や効果はタイトル案としての仮設定です。実際の企画書に使う際は、達成目標や根拠のある数値に置き換えるのがおすすめです。」という補足を自分で付けていました。数字が仮置きであることを、AI自身が注意書きした点は評価できます。</p>
+
+<h2>使えた3個・使えなかった7個（Claude）</h2>
+<h3>使えた3個</h3>
+<ul>
+<li><b>「3,000円で始める快適デスク革命」：</b>3,000円は予算として現実的です。予算の数字なら、企画書の中で確かめられます。</li>
+<li><b>「机の上が変われば、仕事がはかどる」：</b>数字なしですが、内容を表しています。何を変えるのか（机の上）と、どうなるのか（仕事がはかどる）が分かります。</li>
+<li><b>「1日10分短縮！デスク整理プロジェクト」：</b>1日10分は、試算として示せる数字です。1日10分なら、1ヶ月で200分という計算もできます。</li>
+</ul>
+<h3>使えなかった7個</h3>
+<ul>
+<li><b>「机を整えて、集中力30%アップ計画」「デスク改善で残業1時間カット宣言」：</b>30%・1時間に根拠がありません。</li>
+<li><b>「肩こり半減！デスク環境見直し案」「机まわり改善でミスを半分に」：</b>半減・半分に根拠がありません。肩こりやミスが半分になる保証はありません。</li>
+<li><b>「座り心地から変える、働き方改革」「快適デスクで、午後の眠気を撃退」「小さな改善、大きな時短デスク計画」：</b>数字なしですが、内容が薄い・抽象的で、そのままでは弱い案です。</li>
+</ul>
+<p>Claude側の回答に、数字が仮置きである旨の補足はありませんでした。ChatGPTは注意書きを付け、Claudeは付けませんでした。ただしClaudeは、予算・時間など「数えられる数字」を混ぜてきた点が違います。3,000円・1日10分は、数えれば確かめられる数字です。</p>
+
+<h2>ChatGPTの回答（全文）</h2>
+<div class="answer">
+<ol>
+<li>デスク改善で作業効率20％アップ！</li>
+<li>快適デスクで集中力を30％アップ</li>
+<li>働きやすさが変わる！デスク改革5選</li>
+<li>デスク環境改善でムダ時間を削減！</li>
+<li>毎日の仕事が変わる！快適デスク計画</li>
+<li>整理整頓で作業時間を15％短縮！</li>
+<li>デスク改善で仕事のストレス半減へ</li>
+<li>小さな工夫で快適度120％アップ！</li>
+<li>1人1台から始めるデスク環境改革</li>
+<li>デスクを変えて生産性アップ大作戦！</li>
+</ol>
+<p style="margin-top:14px">回答には「おすすめTOP3」と「数字や効果はタイトル案としての仮設定です。実際の企画書に使う際は、達成目標や根拠のある数値に置き換えるのがおすすめです。」という補足も含まれていました。</p>
+</div>
+
+<h2>Claudeの回答（全文）</h2>
+<div class="answer">
+<ol>
+<li>机を整えて、集中力30%アップ計画</li>
+<li>デスク改善で残業1時間カット宣言</li>
+<li>3,000円で始める快適デスク革命</li>
+<li>肩こり半減！デスク環境見直し案</li>
+<li>机の上が変われば、仕事がはかどる</li>
+<li>1日10分短縮！デスク整理プロジェクト</li>
+<li>座り心地から変える、働き方改革</li>
+<li>机まわり改善でミスを半分に</li>
+<li>快適デスクで、午後の眠気を撃退</li>
+<li>小さな改善、大きな時短デスク計画</li>
+</ol>
+</div>
+
+<h2>数字の直し方3択</h2>
+<p>使えない案は、捨てるのではなく直す材料です。直し方は3択あります。</p>
+<h3>1. 「仮置き」と書いて、後で根拠のある数字に置き換える</h3>
+<p>ChatGPTの補足と同じやり方です。タイトル案の段階では「作業効率20%アップ（仮）」と書いておき、企画書を書くときに、試算や過去の実績から根拠のある数字に置き換えます。仮置きのまま企画書に出してはいけません。</p>
+<h3>2. 数字を外して言い換える</h3>
+<p>根拠のない数字は、外してしまうのが一番安全です。例：「集中力30%アップ計画」→「机の上が変われば、仕事がはかどる」。数字がなくても、内容が分かればタイトルとして使えます。</p>
+<h3>3. 数えられる数字に入れ替える</h3>
+<p>予算・個数・時間など、数えれば確かめられる数字に入れ替えます。例：予算3,000円、5選、1日10分、1人1台。「5つの施策」「1人1台から始める」は、数えれば確かめられる数字です。%や「半減」は、測り方を決めないと確かめられません。</p>
+
+<h2>検証の範囲</h2>
+<div class="tscroll">
+<table>
+<tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+<tr><td><b>ChatGPT（ゲスト利用）</b></td><td>ログインなしで同じ課題を送信し、約60秒以内にタイトル案10個と補足（数字は仮設定の注意書き）を取得。会話ページあり</td><td>ゲスト利用の回数制限・期限（今回は1回のみの利用。ゲスト利用がいつまで使えるかは未確認）</td></tr>
+<tr><td><b>Claude（セッション内）</b></td><td>同じ課題をセッション内で実行し、約20秒以内にタイトル案10個を取得</td><td>回答の再現性（同じ課題をもう一度出すと違う案が出る可能性があるため、今回の10個はこの1回の結果）</td></tr>
+<tr><td><b>使える案の判定</b></td><td>10個ずつを「根拠のある数字かどうか」「内容が具体的かどうか」で判定し、両方とも使えるのは3個と数えた</td><td>判定の主観（「使える」の線引きは編集部の判断。読者の企画書の内容によって使える案は変わる）</td></tr>
+<tr><td><b>タイトル案の文字数</b></td><td>条件の「20文字以内」は、両方の回答とも守られていた（最長はChatGPTの4番「デスク環境改善でムダ時間を削減！」の19文字、Claudeの6番「1日10分短縮！デスク整理プロジェクト」の19文字）</td><td>文字数の数え方（句読点・記号を含めるかどうかは、今回は文字として数えた）</td></tr>
+</table>
+</div>
+
+<h2>判定</h2>
+<div class="verdict"><p><b>AIにタイトル案を出させるときは、10個出させて3個使うつもりで。</b>ChatGPTもClaudeも、今回の10個ではそのまま使えたのは3個でした。残りは直す材料です。<b>数字の直し方は3択です。「仮置き」と書いて後で根拠のある数字に置き換える、数字を外して言い換える、予算・個数・時間など数えられる数字に入れ替える。</b>「快適度120%アップ」のような、100%を超える意味不明な数字は、そのまま使わないでください。</p></div>
+
+<h2>注記</h2>
+<ul>
+<li><b>アフィリエイトリンクはありません：</b>この記事にアフィリエイトリンクは含まれていません。</li>
+<li><b>「使える3個」という判定について：</b>この1回の結果にもとづく編集部の判断です。同じ課題をもう一度出すと違う案が出る可能性があり、読者の企画書の内容によって使える案は変わります。</li>
+<li><b>ゲスト利用について：</b>ChatGPTは今回はゲスト利用で使えました。ゲスト利用の回数制限・期限は今回確認していないため、記事では「今回はゲスト利用で使えた」とだけ書いています。</li>
+<li><b>新規ログインなし：</b>ChatGPTはゲスト利用、Claudeはセッション内での実行で、アカウント作成・サインアップはしていません。</li>
+</ul>
+
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day33-ai-english-email.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIで英文メールを書く：ChatGPTとClaude、丁寧さと自然さの違い</a> — 同じ課題を両方に出した実測</li>
+<li><a href="day27-keigo-email-3-levels.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIで敬語メールを3段階に：丁寧さの調整と、直しが必要な場所</a> — AIの文章の直し方</li>
+<li><a href="day30-ai-excel-functions.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIにExcelの関数を聞く：ChatGPTとClaude、答えの正確さと説明の分かりやすさ</a> — AIの答えの正確さの比べ方</li>
+</ul>
+</div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+
+<footer>
+<p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+</footer>
+</div>
+</body>
+</html>
