@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料のファイル圧縮・解凍ツール比較：形式・容量・安全性｜ワークツール試し隊</title>
+<meta name="description" content="同じファイルをZIP・gzip・7zで圧縮して実測。7zはZIPの約半分のサイズに。7-Zip（無料・広告なし）とBandizip（無料版は広告あり・修復は有料）、OS標準のZIPのみの違いを整理。RARは作れない、パスワード付きZIPの暗号は弱い、など3つの落とし穴付き。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+</header>
+
+<main>
+<span class="badge">第39弾</span>
+<h1>無料のファイル圧縮・解凍ツール比較：形式・容量・安全性</h1>
+<p class="meta">第39弾 / 仕事効率化サービス / 検証日：2026-12-11</p>
+
+<p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。同じテキストファイル（284,890バイト）をZIP・gzip・7zで圧縮し、サイズと所要時間を2026-12-11にVMで実測しています。7-Zipの最新版は公式サイト（7-zip.org）で同日に確認しました。Bandizipの無料条件は公式のエディション比較・比較記事で確認しています。Windows版7-Zip・Bandizip・OS標準の画面操作は、VMがLinuxのため今回は実測していません。有料版の価格は米ドル表示で変動するため断定しません。</p>
+
+<h2>結論</h2>
+<div class="panel">
+<p><b>結論：誰でも開けるのはZIP、小さくしたいなら7z、パスワードをかけるなら7zのAES-256。</b>同じテキストファイル（284,890バイト）を圧縮した実測では、ZIPは6,228バイト、7zは3,025バイトで、7zはZIPの約半分のサイズになりました。ただしこれはテキストの場合で、写真や動画はもともと圧縮されているため、ほとんど小さくなりません。<b>送る前に、まず「相手が開ける形式」を決めてください。</b>7-Zipは広告なしの完全無料ですが、RARは作れません。Bandizipの無料版は広告が出て、壊れたZIPの修復やパスワード管理は有料版のみです。</p>
+</div>
+
+<h2>同じファイルを3つの形式で圧縮した実測</h2>
+<div class="tscroll">
+<table>
+<tr><th>形式</th><th>圧縮後のサイズ</th><th>元のサイズからの割合</th><th>圧縮の所要時間</th><th>解凍の所要時間</th></tr>
+<tr><td><b>ZIP</b></td><td class="num">6,228バイト</td><td>約2.2%</td><td>0.005秒</td><td>0.005秒</td></tr>
+<tr><td><b>gzip</b></td><td class="num">6,087バイト</td><td>約2.1%</td><td>0.004秒</td><td>—</td></tr>
+<tr><td><b>7z</b></td><td class="num">3,025バイト</td><td>約1.1%</td><td>0.105秒</td><td>0.016秒</td></tr>
+<tr><td><b>7z（パスワード付き）</b></td><td class="num">3,052バイト</td><td>約1.1%</td><td>—</td><td>パスワードなしでは開けないことを確認</td></tr>
+</table>
+</div>
+<p>元のファイルはテキスト2,000行（284,890バイト）です。解凍後の内容が元のファイルと一致することも確認しました。7zの圧縮はZIPより少し時間がかかりましたが、0.1秒ほどで、体感できる差ではありません。なお、VMには7zコマンドが入っていなかったため、7z形式の作成・解凍はPythonのpy7zrを使って試しています。Windows版7-Zip本体の画面操作はVMでは試していません。</p>
+<p>この数字はテキストファイル1種類での結果です。写真（JPEG）や動画（MP4）は、もともと圧縮された形式のため、ZIPや7zにしてもほとんど小さくなりません。「圧縮すれば小さくなる」は、テキストや表計算ファイルのような、まだ圧縮されていないファイルの話です。</p>
+
+<h2>無料の条件を4点で比べる</h2>
+<div class="tscroll">
+<table>
+<tr><th>ツール</th><th>料金・広告</th><th>作れる形式</th><th>解凍できる形式</th><th>パスワード</th></tr>
+<tr><td><b>7-Zip</b></td><td>無料・オープンソース。広告なし。商用利用も可</td><td>7z・ZIP・TAR・GZIP・BZIP2・XZ・WIM</td><td>RAR・ISO・CAB・DMGなど多数。RARは解凍のみ</td><td>7z形式でAES-256暗号化ができる</td></tr>
+<tr><td><b>Bandizip（無料Standard）</b></td><td>無料。メイン画面に広告あり。Professionalは30ドル・買い切りで広告なし</td><td>ZIP・7Z・TAR・GZ・TGZなど</td><td>RAR・ISOなど40以上の形式</td><td>AES-256でかけられる。パスワード管理は有料版のみ（無料版は1件まで）</td></tr>
+<tr><td><b>Windows 11 標準</b></td><td>無料・広告なし（OS標準機能）</td><td>ZIPのみ</td><td>ZIPのみ</td><td>パスワード設定なし</td></tr>
+<tr><td><b>macOS 標準</b></td><td>無料・広告なし（OS標準機能）</td><td>ZIPのみ</td><td>ZIPのみ</td><td>パスワード設定なし</td></tr>
+</table>
+</div>
+<p>7-Zipの最新版は26.06（2026-11-06）で、公式サイト（7-zip.org）からWindows／Linux／macOS（コンソール版）が配布されています。Bandizipの無料版は、メイン画面に広告が出るほか、マルウェアスキャンは1MB未満のファイルまでに限られます。パスワード管理・ZIP修復・アーカイブ内の画像プレビューは有料のProfessionalのみです。OS標準はZIPだけしか扱えませんが、インストール不要で、相手が何も入れていなくても開けます。</p>
+
+<h2>形式の選び方3択</h2>
+<p>圧縮するときは、まず「相手が開ける形式」から決めます。選び方は3択です。</p>
+<div class="panel">
+<p><b>1. 誰でも開けるZIP：</b>相手の環境が分からないときはZIP。Windows・macOSとも標準で開けます。サイズは7zより大きくなりますが、テキストファイルなら十分小さくなります。</p>
+<p><b>2. 小さくしたい7z：</b>相手が7-ZipやBandizipを入れていると分かっているときは7z。今回の実測ではZIPの約半分のサイズになりました。ただし相手が7zを開けないと、送った意味がありません。</p>
+<p><b>3. パスワード付きは7zのAES-256：</b>パスワードをかけたいときは7z形式でAES-256を使います。ZIPの古い暗号化（ZipCrypto）は弱いとされています。パスワードはファイルとは別の連絡手段（チャットや電話）で伝えてください。</p>
+</div>
+
+<h2>落とし穴3つ</h2>
+<h3>1. RARは作れない（7-Zipは解凍のみ）</h3>
+<p>7-ZipはRARの解凍はできますが、作ることはできません。RARを作れるのはWinRARなどの有料ツールです。相手から「RARで送って」と言われることはまずないので、送るときはZIPか7zで十分です。逆に、相手から届いたRARを開く分には、7-Zipの無料版で開けます。</p>
+<h3>2. パスワード付きZIPの暗号は弱い</h3>
+<p>ZIPの古い暗号化方式（ZipCrypto）は、現在の基準では弱いとされています。パスワードをかける目的なら、7-Zipの7z形式でAES-256を使うのが無難です。今回の実測でも、パスワード付き7zはパスワードなしでは開けないことを確認しました。なお、OS標準のZIP作成にはパスワード設定そのものがありません。</p>
+<h3>3. 無料版の広告と有料の線引きは、使う前に確かめる</h3>
+<p>Bandizipの無料版は、メイン画面に広告が出ます。右クリックメニューからの操作では広告は出ないとされていますが、画面を開くたびに広告を見ることになります。壊れたZIPの修復や、パスワードの管理、パスワードの回復は有料版のみです。7-Zipは広告なしの完全無料ですが、画面は素朴で、修復機能もありません。選ぶ基準は「広告が気になるか」「修復が必要か」です。無料版で足りるかどうかは、使う前に公式のエディション比較で確かめてください。</p>
+
+<h2>検証の範囲</h2>
+<div class="tscroll">
+<table>
+<tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+<tr><td><b>圧縮率・速度の実測</b></td><td>同じテキストファイル（284,890バイト）をZIP・gzip・7zで圧縮し、サイズと所要時間を計測。7zはZIPの約半分（3,025バイト vs 6,228バイト）</td><td>写真・動画・Officeファイルなど、テキスト以外の圧縮率（ファイルの種類で結果は大きく変わるため、今回の数字はテキストの場合のみ）</td></tr>
+<tr><td><b>7z形式の作成・解凍</b></td><td>py7zrで7z形式の作成・解凍をVMで実施。解凍後の内容が元ファイルと一致することを確認</td><td>Windows版7-Zip本体の画面操作（VMはLinuxのため）。7-Zip本体のインストールもVMでは行っていない</td></tr>
+<tr><td><b>パスワード付き7z</b></td><td>パスワード付き7zを作成し、パスワードなしでは解凍できないことを確認</td><td>パスワード付きZIP（ZipCrypto）と7z（AES-256）の暗号の強さの実測比較（仕様上の違いとして記事に書く）</td></tr>
+<tr><td><b>Bandizipの無料条件</b></td><td>比較記事・公式のエディション比較で、無料Standardは広告あり、パスワード管理・修復・画像プレビューは有料と確認</td><td>Bandizip本体の画面操作・インストール（Windows／Mac専用のためVMでは試せていない）</td></tr>
+<tr><td><b>OS標準の圧縮</b></td><td>Windows 11・macOSの標準機能はZIPのみでパスワード設定なし、という仕様を公式情報・比較記事で確認</td><td>Windows／macOSの画面操作（VMはLinuxのため未検証）</td></tr>
+</table>
+</div>
+
+<h2>判定</h2>
+<div class="verdict"><p><b>ファイルが重くて送れないときは、まずZIPで十分なことが多い。</b>相手の環境が分からないならZIP、相手が7-Zipを入れていると分かっていて小さくしたいなら7z、パスワードをかけるなら7zのAES-256。<b>送る前に「相手が開ける形式」を決めること。</b>Bandizipの無料版は広告と有料機能の線引きを、使う前に公式ページで確かめてください。</p></div>
+
+<h2>注記</h2>
+<ul>
+<li><b>圧縮率の数字について：</b>今回の数字はテキストファイル1種類での実測です。写真・動画では結果が大きく違うため、記事では「テキストの場合」と書いています。</li>
+<li><b>画面操作の未検証について：</b>Windows版7-Zip・Bandizip・OS標準の画面操作は、VMがLinuxのため今回は試せていません。記事では仕様上の確認として書いています。</li>
+<li><b>有料版の価格について：</b>Bandizip Professionalの30ドルは買い切り・1ユーザー・最大5台までの表示で、価格は変動するため断定しません。Mac版はMac App Storeのみで、Windows版のライセンスは引き継げないとされています。</li>
+<li><b>7-Zipのバージョンについて：</b>最新版26.06（2026-11-06）は公式サイト（7-zip.org）で2026-12-11に確認しました。配布元は公式サイト・GitHub・SourceForgeです。</li>
+<li><b>安全性について：</b>圧縮ツールは、届いたファイルを開く前に中身を確認するのが基本です。見知らぬ相手からの圧縮ファイルは、安易に解凍しないでください。</li>
+</ul>
+
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day17-free-pdf-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料PDFツール比較：結合・分割・圧縮で使えた／使えなかった例</a> — 無料ツールの落とし穴つながり</li>
+<li><a href="day31-free-qr-code-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料QRコード作成ツール比較：商用利用と有効期限の落とし穴</a> — 無料枠の制限の見方</li>
+<li><a href="day25-free-screen-recorder.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料の画面録画・キャプチャ比較：時間制限と透かしに注意</a> — 無料ツールの選び方</li>
+</ul>
+</div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+
+<footer>
+<p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+</footer>
+</div>
+</body>
+</html>
