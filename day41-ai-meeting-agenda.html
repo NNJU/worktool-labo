@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIで会議の議題案を作る：ChatGPTとClaude、話の組み立て方の違い｜ワークツール試し隊</title>
+<meta name="description" content="60分のキャンペーン会議の議題案を、ChatGPT（ゲスト利用）とClaudeに同じ条件で作らせて実測。両方とも合計60分・宿題の時間を確保。違いは予算を最初に置くか後半に置くか、宿題の具体例まで出すか、決まらないときの逃げ道を書くか。脱線を防ぐ議題の作り方3点付き。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.answer ol{margin:0;padding-left:24px;color:var(--ink)}
+.answer li{margin-bottom:8px}
+.answer li b{color:var(--ink)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+</header>
+
+<main>
+<span class="badge">第41弾</span>
+<h1>AIで会議の議題案を作る：ChatGPTとClaude、話の組み立て方の違い</h1>
+<p class="meta">第41弾 / AIツール / 検証日：2026-12-12</p>
+
+<p class="notice"><b>検証について：</b>この記事はアフィリエイトリンクを含みません。同じ課題をChatGPT（ゲスト利用・ログインなし）とClaude（セッション内直接実行）に2026-12-12に出して実測しています。ChatGPTは約1分以内、Claudeは約20秒以内で回答しました。実際の会議で使った結果ではなく、議題案の出来の比較です。回答はこの1回の結果で、同じ課題をもう一度出すと違う案が出る可能性があります。</p>
+
+<h2>結論</h2>
+<div class="panel">
+<p><b>結論：議題の骨格は両方ともほぼ同じ。違いは「予算の置き場所」と「決まらなかったときの逃げ道」。</b>60分・5名・議題5つ以内・各議題に所要時間と「決めること」・最後に宿題の時間、という同じ条件で、両方とも合計60分ちょうど、宿題の時間も確保しました。順番も「目標→施策→制作・日程→予算・役割→宿題」でほぼ一致。違いは、ChatGPTは宿題の具体例を担当別に出し、Claudeは予算を最初に置いて「担当が決まらない施策は見送る」「決まらないものは宿題に回す」という運用の注意を書いた点です。<b>脱線を防ぐのは議題の数ではなく、各議題の「決めること」を先に書くことです。</b></p>
+</div>
+
+<h2>同じ課題を両方に出した</h2>
+<div class="panel">
+<p>課題（両方に同じプロンプト）：「来月の新商品キャンペーンの進め方を決める60分の会議の議題案を作ってください。参加者は営業・制作・経理を含む5名。条件：議題は5つ以内、各議題に所要時間と『決めること』を付ける、最後に次回までの宿題を決める時間を入れる。」</p>
+</div>
+
+<h2>2つの議題案を並べる</h2>
+<div class="tscroll">
+<table>
+<colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+<tr><th>順番</th><th>ChatGPT（ゲスト利用・約1分以内）</th><th>Claude（セッション内・約20秒以内）</th></tr>
+<tr><td><b>1</b></td><td>目的・目標の確認（10分）— 目的、ターゲット、売上・集客の数値目標</td><td>目標と予算の確認（10分）— 目標数値と予算の上限。経理が予算枠を提示</td></tr>
+<tr><td><b>2</b></td><td>キャンペーン施策の検討（15分）— 販促施策、訴求、販売チャネル、優先順位</td><td>ターゲットと訴求ポイント（10分）— 訴求は1つに絞る</td></tr>
+<tr><td><b>3</b></td><td>制作物・スケジュールの確認（10分）— 制作内容、完成期限、公開日</td><td>実施内容とスケジュール（15分）— 制作物の納期から逆算</td></tr>
+<tr><td><b>4</b></td><td>予算・実施体制の確認（15分）— 予算上限、費用配分、役割、進行管理</td><td>役割分担（10分）— 担当が決まらない施策は今回は見送る</td></tr>
+<tr><td><b>5</b></td><td>決定事項の確認・次回までの宿題（10分）— 未決事項、宿題の担当と期限</td><td>リスクと予備案（5分）— 納期遅れ・予算超過の代替案と判断する人</td></tr>
+<tr><td><b>最後</b></td><td>宿題の具体例を担当別に提示（営業：顧客ニーズ整理、制作：ラフ案、経理：費用見積もり、全員：課題の洗い出し）</td><td>次回までの宿題の確認（10分）— 宿題・提出期限・次回日程・議事録の担当</td></tr>
+<tr><td><b>合計</b></td><td class="num">60分（議題5つに宿題を含む）</td><td class="num">60分（議題5つ＋宿題の時間）</td></tr>
+</table>
+</div>
+<p>条件の守り方は両方とも合格でした。ChatGPTは議題5つの中に宿題確認を含める形、Claudeは議題5つに宿題の時間を足す形で、どちらも合計60分です。</p>
+
+<h2>違いは3つ</h2>
+<h3>1. 予算の置き場所：最初か、後半か</h3>
+<p>Claudeは1つ目の議題で目標と一緒に予算の上限を確認します。予算枠が先に決まると、施策の話が現実の範囲に収まります。ChatGPTは施策と制作物を先に話してから、4つ目で予算と体制を15分かけて確認します。アイデアを広げてから絞る順番です。どちらが正しいという話ではなく、予算が厳しい会議では最初に置き、発想を広げたい会議では後半に置く、という使い分けができます。</p>
+<h3>2. 宿題の具体例まで出すか</h3>
+<p>ChatGPTは宿題の例を担当別に出しました。営業は顧客ニーズ・販売見込みの整理、制作はラフ案作成、経理は費用見積もり。会議の場で「宿題を決める」ときのたたき台としてそのまま使えます。Claudeは宿題の中身までは出さず、提出期限・次回日程・議事録の担当を決める時間として設計しました。</p>
+<h3>3. 決まらなかったときの逃げ道</h3>
+<p>Claudeは運用の注意を書きました。「担当が決まらない施策は今回は見送る」「決まらないものは宿題に回して時間内に終わらせる」「各議題の冒頭で『決めること』を読み上げる」。ChatGPTも進行ポイントとして「意見交換だけで終わらせず、各議題で必ず結論を出す」と書いていますが、決まらない場合の扱いまでは踏み込んでいません。会議が脱線するのは、決まらない議題に居座るときです。逃げ道を先に書いておくかどうかが、実務では効きます。</p>
+
+<h2>脱線を防ぐ議題の作り方3点</h2>
+<div class="panel">
+<p><b>1. 各議題に「決めること」を1行で書く。</b>議題名だけだと話が広がります。「施策の検討」ではなく「実施する施策と優先順位を決める」と書くと、結論の形が見えます。今回の条件に入れたら、両方ともこの形で出してきました。</p>
+<p><b>2. 決まらないものは宿題に回すルールを先に決める。</b>時間内に決まらない議題は、担当と期限を決めて宿題に回す。これを議題案に書いておくと、その場の判断が速くなります。</p>
+<p><b>3. 最後の10分を死守する。</b>決定事項の確認と宿題決めの時間を最後に固定し、前の議題が押しても削らない。両方の案とも最後に10分を置いていました。ここが削られると、決めたはずのことが各自の記憶頼みになります。</p>
+</div>
+
+<h2>検証の範囲</h2>
+<div class="tscroll">
+<table>
+<tr><th>項目</th><th>検証したこと</th><th>検証できていないこと</th></tr>
+<tr><td><b>ChatGPT（ゲスト利用）</b></td><td>ログインなしで同じ課題を送信し、約1分以内に議題案を取得。会話ページあり</td><td>ゲスト利用の回数制限・期限（今回は1回のみの利用）</td></tr>
+<tr><td><b>Claude（セッション内）</b></td><td>同じ課題をセッション内で実行し、約20秒以内に議題案を取得</td><td>回答の再現性（同じ課題をもう一度出すと違う案が出る可能性がある）</td></tr>
+<tr><td><b>条件の確認</b></td><td>議題の数・所要時間の合計60分・「決めること」の有無・宿題の時間を両方で数えた</td><td>実際の会議での効果（議題案どおりに進むか、脱線が減るかは未検証）</td></tr>
+<tr><td><b>判定</b></td><td>予算の置き場所・宿題の具体例・逃げ道の3点で違いを整理</td><td>判定の主観（会議の目的によって良い組み立ては変わる）</td></tr>
+</table>
+</div>
+
+<h2>判定</h2>
+<div class="verdict"><p><b>議題案はAIに骨格を作らせるのが速い。直すのは「予算の置き場所」と「決まらないときの扱い」の2か所。</b>宿題の具体例まで欲しいならChatGPT型、運用の注意まで書かせたいならClaude型が参考になります。どちらを使うにしても、各議題に「決めること」を1行書き、最後の10分を死守してください。</p></div>
+
+<h2>注記</h2>
+<ul>
+<li><b>この1回の結果です：</b>同じ課題をもう一度出すと、議題の順番や時間配分が変わる可能性があります。</li>
+<li><b>実際の会議では試していません：</b>議題案の出来の比較であり、会議の進行や成果の検証ではありません。</li>
+<li><b>新規ログインなし：</b>ChatGPTはゲスト利用、Claudeはセッション内実行です。アカウント作成・サインアップはしていません。</li>
+</ul>
+
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day37-ai-proposal-title.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに企画書のタイトル案を作らせる：使える案と使えない案の分かれ目</a> — AIに案を出させる話</li>
+<li><a href="day3-ai-meeting-notes.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料AI議事録3種比較：同じ会議音声で精度と速度を検証</a> — 会議まわりのAIの話</li>
+<li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト：メール・要約・言い換えで使える／使えないの境界</a> — AIの実務利用の話</li>
+</ul>
+</div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+
+<footer>
+<p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p>
+</footer>
+</div>
+</body>
+</html>
