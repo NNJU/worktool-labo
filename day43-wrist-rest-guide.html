@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リストレストの選び方：キーボードの幅・高さ・素材の3点｜ワークツール試し隊</title>
+<meta name="description" content="リストレストはキーボードの幅でサイズが決まります。サンワダイレクト200-TOK020BK（幅35.8cm）と200-TOK021BK（幅43.5cm）の仕様を楽天商品ページで確認。約15°の傾斜、送料550円の落とし穴、買う前に測る3点を整理。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+<span class="badge">第43弾</span>
+<h1>リストレストの選び方：キーボードの幅・高さ・素材の3点</h1>
+<p class="meta">第43弾 / デスクガジェット / 検証日：2026-12-13 #PR</p>
+<p class="notice"><b>#PR 開示：</b>この記事には楽天アフィリエイトリンクが含まれています。リンク先で購入があった場合、当メディアに報酬が発生することがあります。仕様は2026-12-13に楽天商品ページの公開情報で確認しています。手元に現物はなく、試用レビューではありません。価格は変動するため、確認時の表示として明記します。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>結論：リストレストは柔らかさより、キーボードの幅に合っているかで決まります。</b>ノートPC・コンパクトキーボードなら幅35.8cmの200-TOK020BK、フルキーボードなら幅43.5cmの200-TOK021BK。どちらも約15°の傾斜で高さ8〜20mm、表面はレザー調PUで拭き取りやすい型です。注意点は送料で、確認時はどちらも本体価格＋送料550円でした（3,000円以上で送料無料の対象）。本体だけ見て安いと判断しないでください。</p></div>
+<h2>2サイズを並べる</h2>
+<div class="tscroll"><table>
+<tr><th>項目</th><th>200-TOK020BK（M）</th><th>200-TOK021BK（L）</th></tr>
+<tr><td><b>幅</b></td><td class="num">約358mm</td><td class="num">約435mm</td></tr>
+<tr><td><b>サイズ・重量</b></td><td>約W358×D72×H8〜20mm・約170g</td><td>約W435×D72×H8〜20mm・約240g</td></tr>
+<tr><td><b>向くキーボード</b></td><td>ノートPC・コンパクトキーボード</td><td>フルキーボード</td></tr>
+<tr><td><b>材質</b></td><td colspan="2">表面PU（レザー調）／裏面ABS／内部PEフォーム。商品説明では低反発ウレタン内蔵、裏面に滑り止めのゴム足</td></tr>
+<tr><td><b>傾斜</b></td><td colspan="2">約15°（商品詳細の記載。仕様欄自体には記載なし）</td></tr>
+<tr><td><b>確認時の価格表示</b></td><td>1,380円＋送料550円（税込の明記は確認できず）</td><td>1,580円＋送料550円（税込の明記は確認できず）</td></tr>
+<tr><td><b>レビュー（確認時）</b></td><td>18件・総合評価4.56</td><td>20件・総合評価4.35</td></tr>
+<tr><td><b>保証</b></td><td colspan="2">初期不良のみ。取扱説明書なし。生産地：中国</td></tr>
+</table></div>
+<p>価格・レビューは2026-12-13 18:17〜18:18 JSTに楽天商品ページで確認した表示です。価格は変動します。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-tok020bk%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で リストレスト 200-TOK020BK を見る（サンワダイレクト）</a>
+<p>フルキーボード用（200-TOK021BK）は仕様のみ紹介し、リンクはMサイズの1本に集約しています。購入前に幅を測ってください。</p>
+<h2>買う前に測る3つ</h2>
+<div class="panel">
+<p><b>1. キーボードの幅。</b>リストレストがキーボードより短いと、端のキーを打つときに手首が落ちます。コンパクトなら約36cm、フルサイズなら約44cmが目安です。</p>
+<p><b>2. 机の手前の空き（奥行き）。</b>この型は奥行き72mmあります。キーボードを机の端ぎりぎりに置いていると、手前に置く場所が足りません。</p>
+<p><b>3. 送料込みの合計。</b>確認時は本体1,380円／1,580円に送料550円が別にかかりました。3,000円以上で送料無料の対象なので、他の小物と合わせるか、送料込みで比べてください。</p>
+</div>
+<h2>素材の分かれ目</h2>
+<p>この型は表面がレザー調PUで、汚れを拭き取れるのが利点です。布製は肌触りが柔らかい代わりに汚れが残りやすく、ジェル製は沈み込みが大きい代わりに高さが変わります。どれが合うかは好みで、実機で比べていないため断定しません。手首の痛みや疲れへの効果も、試用していないためこの記事では断定しません。</p>
+<h2>判定</h2>
+<div class="verdict"><p><b>幅を測ってから選ぶ。送料込みで比べる。</b>この2つを守れば、サイズ違いと「思ったより高かった」を避けられます。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>試用レビューではありません：</b>手元に現物はなく、仕様は楽天商品ページの公開情報にもとづきます。柔らかさや手首への効果は測っていません。</li>
+<li><b>価格は確認時の表示です：</b>2026-12-13確認。税込の明記は確認できませんでした。購入時はリンク先をご確認ください。</li>
+<li><b>傾斜約15°・滑り止めは商品詳細の記載</b>で、仕様欄自体には記載がありませんでした。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day8-keyboard-tenkey-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">テンキー付き vs テンキーレスキーボード</a> — キーボードの幅の話</li>
+<li><a href="day20-desk-mat-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">デスクマットの選び方</a> — 机の表面の話</li>
+<li><a href="day42-best5-roundup-3.html" style="color:#0284c7;font-weight:700;text-decoration:none">ベスト5・第3弾</a> — 6週間の総集編</li>
+</ul></div>
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
