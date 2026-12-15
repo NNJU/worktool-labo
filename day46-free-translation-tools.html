@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料翻訳ツール比較：DeepL・Google翻訳・Microsoft Translator、ビジネスメールで比べた｜ワークツール試し隊</title>
+<meta name="description" content="同じ163文字のビジネスメールをDeepL・Google翻訳・Microsoft Translatorに入力して実測。日時と金額は3サービスとも正確、違いは挨拶と口調設定。送る前チェック3点付き。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+
+<span class="badge">第46弾</span>
+<h1>無料翻訳ツール比較：DeepL・Google翻訳・Microsoft Translator、ビジネスメールで比べた</h1>
+<p class="meta">第46弾 / 仕事効率化サービス / 検証日：2026-12-15</p>
+<p class="notice"><b>開示：</b>この記事にはアフィリエイトリンクは含まれていません。2026-12-15に同じ日本語のビジネスメール（163文字）を3サービスへ入力して実測しています。DeepLとMicrosoft Translatorは未ログイン表示のまま使えました。Google翻訳は開いた時点でブラウザに既存のGoogleアカウント表示があり、完全な未ログイン状態は再現できていないため、「ログインなしで使える」とはこの確認だけでは断定しません。新規ログインは行っていません。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>結論：日時と金額は3サービスとも崩れませんでした。分かれたのは挨拶と依頼の丁寧さです。</b>今回の文ではDeepLが簡潔で送りやすく、Google翻訳は「Thank you for your continued support.」と丁寧な書き出し。Microsoft Translatorは初期表示の「Casual」設定のまま確認したため、「Hope you&#x27;re doing well.」など口語寄りでした。ビジネスメールでは、翻訳そのものより先に口調設定を見るのが大事です。</p></div>
+<h2>入力した文</h2>
+<blockquote class="panel"><p>お世話になっております。12月20日（金）15時からの打ち合わせについて、資料の最終版を前日18時までに共有いただけますでしょうか。当日は新製品の価格改定（税込12,800円から13,500円）と、来年1月からのサポート体制について確認させてください。ご都合が合わない場合は、代替候補を2つほどお知らせいただけますと幸いです。</p></blockquote>
+<p>チェックしたのは、12月20日（金）15時、前日18時、税込12,800円から13,500円、来年1月、代替候補2つ、の5点と、依頼の丁寧さです。所要時間は今回は計測していません。</p>
+<h2>3サービスの違い</h2>
+<div class="tscroll"><table>
+<colgroup><col style="width:18%"><col style="width:27%"><col style="width:27%"><col style="width:28%"></colgroup>
+<tr><th>項目</th><th>DeepL</th><th>Google翻訳</th><th>Microsoft Translator</th></tr>
+<tr><td><b>ログイン</b></td><td>未ログイン表示のまま翻訳できた</td><td>既存アカウント表示あり。未ログイン状態は未再現</td><td>「Sign in」表示のまま翻訳できた</td></tr>
+<tr><td><b>文字数の表示</b></td><td>入力欄付近に表示なし。「口調」「用語集」等にPro表示</td><td class="num">163 / 5,000 と表示</td><td>文字数・無料枠の表示なし</td></tr>
+<tr><td><b>書き出し</b></td><td>Thank you for your time.</td><td>Thank you for your continued support.</td><td>Hope you&#x27;re doing well.（Casual設定）</td></tr>
+<tr><td><b>代替候補</b></td><td>two alternative options</td><td>a couple of alternative candidates</td><td>a couple of alternative slots</td></tr>
+<tr><td><b>印象</b></td><td>簡潔で丁寧。「ご都合が合わない場合は」はやや直訳的</td><td>丁寧さは十分。「2つほど」がやや曖昧に</td><td>日時・金額は正確だが、初期設定では口語寄り</td></tr>
+</table></div>
+<p>Google翻訳の5,000文字は、公式ヘルプでも「コピーして貼り付ける場合は一度に5,000文字まで」と案内されています。DeepLとMicrosoft Translatorの月間上限などは、今回の画面では表示を確認できなかったため、この記事では断定しません。</p>
+<h2>翻訳結果の全文</h2>
+<h3>DeepL</h3>
+<div class="panel"><p>Thank you for your time. Regarding our meeting on Friday, December 20 at 3 p.m., could you please share the final version of the materials by 6 p.m. the day before? On the day, I would like to confirm the price revision for the new product (from 12,800 yen to 13,500 yen, including tax) and the support system from January next year. If this is inconvenient for you, please let me know two alternative options.</p></div>
+<h3>Google翻訳</h3>
+<div class="panel"><p>Thank you for your continued support. Regarding the meeting on Friday, December 20th at 3pm, could you please share the final version of the materials by 6pm the day before? On the day, I would like to confirm the price revision of the new product (from 12,800 yen to 13,500 yen including tax) and the support system from January next year. If you are unavailable, I would appreciate it if you could let me know a couple of alternative candidates.</p></div>
+<h3>Microsoft Translator（Casual設定のまま）</h3>
+<div class="panel"><p>Hope you&#x27;re doing well. Could you share the final version of the materials by 6 PM the day before our meeting on Friday, December 20th at 3 PM? On the day, I&#x27;d like to go over the new product price revision (from 12,800 yen to 13,500 yen including tax) and the support system starting from January next year. If that time doesn&#x27;t work, it would be great if you could suggest a couple of alternative slots.</p></div>
+<h2>送る前チェック3点（今回の改善点）</h2>
+<div class="panel">
+<p><b>1. 日時と金額を原文と見比べる。</b>今回は3サービスとも保たれていましたが、ここが崩れると一番困ります。曜日・時刻・税込の有無まで確認してください。</p>
+<p><b>2. 口調設定を見る。</b>Microsoft Translatorは「Formal」「Casual」の選択肢が表示されていました。初期表示のまま使うと、ビジネスメールには軽すぎる文になることがあります。今回はCasualの結果のみで、Formalの結果は試していません。</p>
+<p><b>3. 「2つほど」のような曖昧な数を直す。</b>Google翻訳とMicrosoft Translatorでは「a couple of」になり、数がぼやけました。正確に2つ欲しいなら、原文を「2つ」と言い切るか、訳文を「two options」に直してください。</p>
+</div>
+<h2>判定</h2>
+<div class="verdict"><p><b>数字は任せてよい、口調は自分で見る。</b>今回の文ではDeepLとGoogle翻訳がそのまま送りやすい形でした。Microsoft Translatorを使うなら、まず口調設定を確認してから。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>1回の実測です：</b>同じ文でも、時期や設定で結果が変わる可能性があります。長文・専門用語・ファイル翻訳は今回試していません。</li>
+<li><b>無料枠の上限は一部未確認です：</b>画面に表示されたものだけを書いています。月間上限などを断定していません。</li>
+<li><b>機密文の入力に注意：</b>社外秘の文を無料ツールへ入れる前に、社内ルールと各サービスの規約を確認してください。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day33-ai-english-email.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIで英文メールを書く</a> — 丁寧さと自然さの違い</li>
+<li><a href="day27-keigo-email-3-levels.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIで敬語メールを3段階に</a> — 丁寧さの調整</li>
+<li><a href="day9-search-ai-comparison.html" style="color:#0284c7;font-weight:700;text-decoration:none">検索AI比較</a> — 出典の有無</li>
+</ul></div>
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
