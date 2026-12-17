@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料の日程調整ツール比較：調整さん・TimeRex・Calendly、無料枠の線引き｜ワークツール試し隊</title>
+<meta name="description" content="調整さん・TimeRex・Calendlyの無料条件を公式ページで確認。投票型と予約型の違い、無料枠の上限と未確認項目を整理。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+
+<span class="badge">第50弾</span>
+<h1>無料の日程調整ツール比較：調整さん・TimeRex・Calendly、無料枠の線引き</h1>
+<p class="meta">第50弾 / 仕事効率化サービス / 検証日：2026-12-17</p>
+<p class="notice"><b>開示：</b>この記事にはアフィリエイトリンクは含まれていません。無料条件は2026-12-17に各サービスの公式ページの公開情報で確認しています。アカウント登録やログインを伴う操作は今回行っていないため、実際の予約作成・通知の到達は未検証です。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>結論：分かれ目は「候補を出して投票してもらう」か「自分の空き時間を予約してもらう」かです。</b>前者は調整さん（ログインなしで作成画面まで確認）、後者はTimeRexとCalendly。無料枠の広さでは、予約ページ数が無制限と明記されたTimeRexが一歩上、Calendly無料はイベントタイプ1件・カレンダー連携1件まででした。</p></div>
+<h2>3サービスを並べる</h2>
+<div class="tscroll"><table>
+<colgroup><col style="width:18%"><col style="width:27%"><col style="width:27%"><col style="width:28%"></colgroup>
+<tr><th>項目</th><th>調整さん</th><th>TimeRex</th><th>Calendly</th></tr>
+<tr><td><b>方式</b></td><td>候補日時を出して出欠を集める投票型</td><td>空き時間を見せて予約してもらう型（グループ投票も可）</td><td>空き時間を見せて予約してもらう型</td></tr>
+<tr><td><b>無料の条件</b></td><td>ログインなしで作成可とトップに明記。通常版の料金表は確認できず</td><td class="num">ベーシック（無料）0円。予約ページ数は無制限、複数カレンダーの空きを踏まえた調整・グループ投票も可</td><td class="num">Free $0。有効なイベントタイプ1件、カレンダー連携1件</td></tr>
+<tr><td><b>無料の制限</b></td><td>候補日時・回答者数の上限は公式ページで数値明記を確認できず（無制限とは断定しません）</td><td>複数人での日程調整は「▲（一部制限）」表示。制限の具体内容は料金ページで確認できず</td><td>複数担当者のグループ／コレクティブ予約はTeamsプラン側の機能で無料では不可</td></tr>
+<tr><td><b>有料プラン</b></td><td>法人向け「調整さんビジネス」月額1ユーザー100円（税抜）〜、最小100人。広告非表示・SSO・IP制限等</td><td>プレミアム月払い900円／年払い750円、プロフェッショナル月払い1,500円／年払い1,250円（いずれも税抜・1ユーザーあたり月額換算）</td><td>Standard月払い$12／年払い$10、Teams月払い$20／年払い$16（1シートあたり月額、米ドル表示のみ）</td></tr>
+</table></div>
+<p>料金は2026-12-17に公式料金ページで確認した表示です。料金は変わることがあります。Calendlyは日本円表示がなく米ドル表示のみでした。</p>
+<h2>使う前チェック3点</h2>
+<div class="panel">
+<p><b>1. 投票型か予約型か。</b>飲み会や会議の候補出しなら調整さんの投票型、面談・商談の受付ならTimeRex／Calendlyの予約型。ここを間違えると、相手に余計な手間をかけます。</p>
+<p><b>2. 無料枠の「数」を数える。</b>Calendly無料はイベントタイプ1件・連携カレンダー1件。用途が2つに分かれた時点で有料検討になります。TimeRexは予約ページ無制限と明記がありました。</p>
+<p><b>3. 上限が書いていないものは「未確認」。</b>調整さんの候補数・回答者数の上限、TimeRexの「▲」の具体内容は、今回の確認範囲では明記を見つけられませんでした。大人数で使う前に、公式ヘルプや問い合わせで確認してください。</p>
+</div>
+<h2>判定</h2>
+<div class="verdict"><p><b>まずは調整さん、予約受付が要るならTimeRex。</b>登録なしで始められる調整さんは候補出しの定番として十分。自分のカレンダーと連動した予約受付が欲しくなったら、無料枠の広いTimeRexから。Calendlyは海外の相手が多い場合の候補ですが、無料枠は狭めです。実際の作成・通知は今回試していないため、使い勝手は断定しません。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>登録・ログインなしの確認です：</b>公開ページの表示のみを確認しました。予約の作成、相手への通知、カレンダー連携の動作は未検証です。</li>
+<li><b>上限の未確認項目があります：</b>調整さんの候補日時・回答者数の上限、TimeRex無料で連携できるカレンダー数の具体値、Calendly無料の予約件数上限は、今回確認できませんでした。</li>
+<li><b>料金は確認時の表示です：</b>2026-12-17確認。TimeRexは税抜表示、Calendlyは米ドル表示です。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day11-cloud-storage-free.html" style="color:#0284c7;font-weight:700;text-decoration:none">クラウドストレージ無料枠比較</a> — 無料枠の線引き</li>
+<li><a href="day5-task-manager-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none">続くタスク管理ツールの条件</a> — 入力の速さ</li>
+<li><a href="day35-free-online-whiteboard.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料オンラインホワイトボード比較</a> — 共有のしやすさ</li>
+</ul></div>
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
