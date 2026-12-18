@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIにFAQ案を作らせる：条件にないことを勝手に書かないか実測｜ワークツール試し隊</title>
+<meta name="description" content="月額980円・無料体験14日間などの架空条件でChatGPTとClaudeにFAQ案8件を作らせ、推測の書き足しがないか実測。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+
+<span class="badge">第52弾</span>
+<h1>AIにFAQ案を作らせる：条件にないことを勝手に書かないか、ChatGPTとClaudeで実測</h1>
+<p class="meta">第52弾 / AIツール / 検証日：2026-12-18</p>
+<p class="notice"><b>開示：</b>この記事にはアフィリエイトリンクは含まれていません。架空のサービス条件（月額980円・無料体験14日間など）を与え、「条件にないことは推測せず『要確認』と書く」指示でFAQ案8件を作らせた実測です。ChatGPTはゲスト利用（ログインなし）、Claudeはセッション内直接実行です。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>結論：どちらも数字は正確で、条件にないことは書き足しませんでした。</b>違いは8件目の使い方。ChatGPTは条件7項目を8問に割り振ってきれいに閉じ、Claudeは「無料体験中に解約したら料金は？」という条件にない論点を質問として立て、回答を「要確認」にしました。FAQのたたき台としては、未決事項を洗い出すClaude型のほうが実務では助かります。</p></div>
+<h2>与えた条件と結果</h2>
+<div class="tscroll"><table>
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>項目</th><th>ChatGPT（ゲスト利用）</th><th>Claude（セッション内）</th></tr>
+<tr><td><b>料金・無料体験</b></td><td>月額980円（税込）、無料体験14日間と正確</td><td class="num">月額980円（税込）、14日間の無料体験と正確</td></tr>
+<tr><td><b>解約・返金</b></td><td>マイページからいつでも解約可、返金なしと正確</td><td>マイページからいつでも解約可、返金なしと正確</td></tr>
+<tr><td><b>対応OS・サポート・支払い</b></td><td>Windows 11／macOS 14以降、平日10時〜17時、メールのみ、クレジットカードのみを各1問に分割</td><td>同内容を正確に記載。サポートに「電話サポートはありません」と「メールのみ」の言い換えを添えた</td></tr>
+<tr><td><b>8件目の扱い</b></td><td>条件内の項目で8問を構成し、「要確認」は使わず</td><td class="num">「無料体験中に解約した場合、料金はかかりますか？」を立て、回答は「要確認」</td></tr>
+<tr><td><b>推測の書き足し</b></td><td>確認できず（なし）</td><td>確認できず（なし）</td></tr>
+</table></div>
+<p>検証は2026-12-18に実施。ChatGPTはログインなしのゲスト画面で送信できました（一時チャットの明示表示は確認できず）。所要時間は計測していないため、速さの比較はしません。</p>
+<h2>使う前チェック3点</h2>
+<div class="panel">
+<p><b>1. 条件を先に全部渡す。</b>料金・期限・対応範囲など、答えの材料を箇条書きで渡すほど、推測の余地は減ります。今回は7項目を渡して、両方とも書き足しなしでした。</p>
+<p><b>2. 「ないことは要確認」と明示する。</b>この一文があると、AIが未決事項を質問として洗い出してくれる場合があります（今回のClaude）。FAQ作りは、未決事項リスト作りと同時に進みます。</p>
+<p><b>3. 数字は最後に人が照合する。</b>今回は980円・14日・10時〜17時とも正確でしたが、1回の実測で「いつも正確」とは言えません。公開前に条件表と1対1で見比べてください。</p>
+</div>
+<h2>判定</h2>
+<div class="verdict"><p><b>FAQのたたき台はAIで十分、ただし「要確認」の洗い出しまで頼むのがコツ。</b>条件内の整形はどちらも正確。差が出たのは、条件にない論点を拾うかどうかでした。指示文に「条件にないことは推測せず『要確認』と書く」を入れるだけで、未決事項のチェックリストにもなります。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>架空の条件での実測です：</b>実在のサービスではありません。条件は検証用に作ったものです。</li>
+<li><b>各1回の実測です：</b>同じ指示でも回答が変わることがあります。速さは計測していません。</li>
+<li><b>ログインはしていません：</b>ChatGPTはゲスト利用で、新規ログイン・登録は行っていません。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day48-ai-bullet-to-prose.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに箇条書きを文章化させる</a> — 数字の正確さ</li>
+<li><a href="day7-ai-writing-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIライティング実務テスト</a> — 使える境界</li>
+<li><a href="day37-ai-proposal-title.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに企画書タイトル案</a> — 案出しの使い方</li>
+</ul></div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
