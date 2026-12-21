@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料の画像圧縮ツール比較：3.2MBのPNGをどこまで小さくできるか実測｜ワークツール試し隊</title>
+<meta name="description" content="同じ3.2MBのPNGでPillow変換とTinyPNGを実測。WebP変換-81.7%、TinyPNG表示64%削減。Squoosh・iLoveIMGは未実測と明記。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+<span class="badge">第54弾</span>
+<h1>無料の画像圧縮ツール比較：3.2MBのPNGをどこまで小さくできるか実測</h1>
+<p class="meta">第54弾 / SaaS・効率化 / 検証日：2026-12-20〜21</p>
+<p class="notice"><b>開示：</b>この記事にアフィリエイトリンクはありません。同じテスト画像（2400×1600、3,206,867バイトのPNG）で、ローカル変換（Pillow）とTinyPNGを実際に試した結果です。Squooshはアップロードに失敗して未実測、iLoveIMGは今回は試せていないため、どちらも「未実測」と明記します。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>結論：写真系の画像は「PNGのまま圧縮」より「形式を変える」ほうが圧倒的に効きます。</b>PNGのまま最適化しても-1.7%しか減らなかったのに対し、WebP（品質80）への変換で-81.7%、JPEG（品質80）で-77.9%まで小さくなりました。手軽さではTinyPNG（表示1MB・削減率64%、ログインなし）が優秀で、無料上限は20枚・各5MB以下と表示されていました。</p></div>
+<h2>実測結果（同じ画像・2400×1600）</h2>
+<div class="tscroll"><table>
+<colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+<tr><th>方法</th><th>結果サイズ</th><th>削減率</th></tr>
+<tr><td><b>元のPNG</b></td><td class="num">3,206,867バイト（約3.2MB）</td><td>—</td></tr>
+<tr><td><b>PNGのまま最適化（Pillow）</b></td><td>3,153,748バイト</td><td>-1.7%</td></tr>
+<tr><td><b>WebP変換・品質80（Pillow）</b></td><td class="num">585,558バイト</td><td class="num">-81.7%</td></tr>
+<tr><td><b>JPEG変換・品質80（Pillow）</b></td><td>708,209バイト</td><td>-77.9%</td></tr>
+<tr><td><b>JPEG変換・品質60（Pillow）</b></td><td>434,176バイト</td><td>-86.5%</td></tr>
+<tr><td><b>TinyPNG（ログインなし）</b></td><td>表示1MB</td><td>表示64%削減</td></tr>
+<tr><td><b>Squoosh</b></td><td>未実測（アップロード失敗）</td><td>—</td></tr>
+<tr><td><b>iLoveIMG</b></td><td>未実測（今回は試せず）</td><td>—</td></tr>
+</table></div>
+<p>ローカル実測は2026-12-20にPillowで行いました。TinyPNGは同日夜にログインなしで圧縮完了を確認し、画面表示は「1MB・削減率64%」、無料上限は「20枚、各5MB以下」と表示されていました。表示は丸められているため、バイト単位の正確な比較はしていません。</p>
+<h2>使い分けの目安</h2>
+<div class="panel">
+<p><b>1. とにかく手軽に小さくしたい：</b>TinyPNG。アップロードするだけで、形式を考えなくても64%減りました。ただし画像を外部サービスに送る形になるので、社外秘の画像には向きません。</p>
+<p><b>2. サイト掲載用に限界まで小さくしたい：</b>WebP変換。今回の画像ではPNG比-81.7%で、JPEG品質80よりさらに小さくなりました。透過が必要な画像でもWebPは使えます。</p>
+<p><b>3. 互換性優先で送る・貼る：</b>JPEG品質80前後。-77.9%で、開けない環境がほぼありません。品質60は-86.5%まで減りますが、文字や細部のにじみは用途次第で確認してください（今回は画質の目視評価まではしていません）。</p>
+<p><b>4. PNGのまま圧縮だけに頼らない：</b>写真系PNGは最適化しても-1.7%でした。スクリーンショットや図版など色数の少ない画像では結果が変わる可能性がありますが、今回のテスト画像では形式変換が圧勝でした。</p>
+</div>
+<h2>判定</h2>
+<div class="verdict"><p><b>日常の「重い画像を軽くしたい」はTinyPNG、公開用に詰めるならWebP変換。</b>SquooshとiLoveIMGは未実測のため優劣は断定しません。次回、同じ画像で再試行して表を埋めます。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>テスト画像は1枚だけです：</b>2400×1600のPNG（3,206,867バイト）。画像の種類で削減率は大きく変わります。</li>
+<li><b>未実測があります：</b>Squooshはアップロード失敗、iLoveIMGは未着手のため、どちらも結果を載せていません。</li>
+<li><b>画質評価はしていません：</b>今回はサイズのみの実測です。品質設定と見た目のバランスは用途ごとに確認してください。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day39-free-compression-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料のファイル圧縮・解凍ツール</a> — ZIPの使い分け</li>
+<li><a href="day17-free-pdf-tools.html" style="color:#0284c7;font-weight:700;text-decoration:none">無料PDFツール比較</a> — 変換と圧縮</li>
+<li><a href="day13-image-ai-work-test.html" style="color:#0284c7;font-weight:700;text-decoration:none">画像生成AIの仕事利用テスト</a> — 生成した画像の扱い</li>
+</ul></div>
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
