@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8週間検証して残った時短ツール＆ガジェット ベスト5・第4弾｜ワークツール試し隊</title>
+<meta name="description" content="Day43〜55の総集編。USBメモリ両対応型、ファイルワゴン、マウスパッドなど、仕様確認で残った5つと選外・買わなくていいものを整理。">
+<style>
+  :root{
+    --bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+    --ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+    --shadow:0 10px 30px rgba(2,132,199,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+    font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+  .logo .mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(14,165,233,.35)}
+  .logo .sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+  .logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  nav{display:flex;align-items:center;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+  nav a:hover{color:var(--blue)}
+  nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+    padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+  nav a.yt:hover{color:#fff;opacity:.92}
+  main{padding:36px 0}
+  .badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+    box-shadow:0 6px 14px rgba(14,165,233,.30)}
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+  .meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+  .notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+  .notice b{color:var(--ink)}
+  h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+  h3{font-size:1.1rem;margin:24px 0 8px}
+  p{margin:0 0 16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .panel p:last-child{margin-bottom:0}
+  .rank{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .rank .no{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--sky),var(--cyan))}
+  .rank.first .no{background:linear-gradient(135deg,#f97316,#ef4444)}
+  .rank h3{margin:0 0 6px}
+  .rank p{margin:0 0 8px;color:var(--muted)}
+  .rank p:last-child{margin-bottom:0}
+  .rank .detail{font-size:.9rem}
+  .rank .detail a{color:var(--blue);font-weight:800;text-decoration:none}
+  .afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+  .afflink:hover{opacity:.92}
+  .verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+  .verdict b{color:var(--green)}
+  ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+  li{margin-bottom:6px}
+  li b{color:var(--ink)}
+  .back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+  .back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}.rank{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+    <nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav>
+  </header>
+  <main>
+<span class="badge">第56弾</span>
+<h1>8週間検証して残った時短ツール＆ガジェット ベスト5・第4弾</h1>
+<p class="meta">第56弾 / まとめ / 検証日：2026-12-22（Day43〜55の総集編）</p>
+<p class="notice"><b>#PR・開示：</b>この記事には楽天アフィリエイトリンクが含まれます。リンクはDay43・45・47・49・51・53・55で発行済みのものの再利用で、新規発行はありません。手元に現物はなく試用レビューではありません。仕様・価格・レビューは各Dayの確認時点の表示で、現在の価格は断定しません。</p>
+<h2>結論</h2>
+<div class="panel"><p><b>今回の2週間（Day43〜55）で残ったのは、「送料込みで損しないもの」と「置き場所が決まっているもの」でした。</b>安い小物ほど送料550円で割高になりやすく、収納は入れるものの重さで向き不向きが決まります。順位は編集部の判断で、売上ランキングではありません。</p></div>
+<h2>ベスト5</h2>
+<div class="rank"><span class="no">1位</span><div>
+<h3>サンワダイレクト USBメモリ 600-3USCA：Type-A／Type-C両対応</h3>
+<p>64GBは確認時2,480円・送料無料、レビュー4.54（190件、2026-12-16確認）。PCとスマホ・タブレットの両方に挿せる両対応型は、変換アダプタを探す手間がなくなります。読み書き速度の数値記載は確認できていないので、速度重視の用途では仕様表を再確認してください。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F600-3usca%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で USBメモリ 600-3USCA を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day49-usb-memory-guide.html">Day49「USBメモリの選び方」</a></p></div></div>
+<div class="rank"><span class="no">2位</span><div>
+<h3>サンワダイレクト ファイルワゴン 100-WG008：棚板2WAY・横広</h3>
+<p>2段・キャスター付き、確認時4,930円・送料無料表示、レビュー4.53（121件、2026-12-18確認）。棚板の角度を変えられるので、ファイルの背表紙が見える置き方ができます。保証は初期不良のみなので、到着時の確認を忘れずに。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F100-wg008%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で ファイルワゴン 100-WG008 を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day53-file-wagon-guide.html">Day53「ファイルワゴン・収納ラックの選び方」</a></p></div></div>
+<div class="rank"><span class="no">3位</span><div>
+<h3>サンワダイレクト マウスパッド 200-MPD022：超大型・リストレスト付き</h3>
+<p>約W720×D350mmの超大型でキーボードごと載る大きさ、確認時2,980円・送料無料、レビュー85件・4.41（2026-12-14確認）。机の奥行きが足りないと余るので、買う前に机の寸法を測ってください。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-mpd022%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で マウスパッド 200-MPD022 を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day45-mouse-pad-guide.html">Day45「マウスパッドの選び方」</a></p></div></div>
+<div class="rank"><span class="no">4位</span><div>
+<h3>サンワダイレクト 卓上クリーナー 200-CD070：USB充電式・約220g</h3>
+<p>確認時2,230円、レビュー4.13（135件、2026-12-17確認）、騒音約70dB。消しゴムのカスやキーボード周りのゴミを「吸う」用途に。送料は商品ページで無料表示でしたが、店舗共通条件は3,000円以上で送料無料のため、注文画面での確認が必要です。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-cd070%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で 卓上クリーナー 200-CD070 を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day51-desktop-cleaner-air-duster.html">Day51「卓上クリーナーとエアダスターの選び方」</a></p></div></div>
+<div class="rank"><span class="no">5位</span><div>
+<h3>サンワダイレクト リストレスト 200-TOK020BK：幅35.8cm・約15°傾斜</h3>
+<p>確認時1,380円＋送料550円、レビュー18件・4.56（2026-12-13確認）。評価は高いのですが、本体価格に対して送料の比率が大きいので、他の買い物とまとめるのが前提です。キーボードの幅と高さに合うか先に測ってください。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-tok020bk%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で リストレスト 200-TOK020BK を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day43-wrist-rest-guide.html">Day43「リストレストの選び方」</a></p></div></div>
+<h2>惜しくも選外</h2>
+<p><b>ドキュメントスタンド DH-322GY（Day47）</b>は負荷700g・約20枚までと、厚い資料には向きません。確認時2,288円＋送料550円で、送料込みだと割高感があります。薄い原稿を立てる用途なら有力です。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2Fdh-322gy%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で データホルダー DH-322GY を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day47-document-stand-guide.html">Day47「ドキュメントスタンドの選び方」</a></p>
+<p><b>延長コード 700-TAP088シリーズ（Day55）</b>は10cm〜10mの9種類と長さの刻みが魅力ですが、確認時に価格表示を取得できていないため、今回は順位付けから外しました。口を増やすものではない点も要注意です。</p>
+<a class="afflink" href="https://hb.afl.rakuten.co.jp/ichiba/59c9683b.bc2fdc8a.59c9683c.70170620/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F700-tap088%2F" target="_blank" rel="noopener sponsored">#PR 楽天市場で 電源延長コード 700-TAP088 を見る（サンワダイレクト）</a>
+<p class="detail">詳細：<a href="day55-extension-cord-guide.html">Day55「延長コードの選び方」</a></p>
+<h2>買わなくていいもの・後回しでいいもの3つ</h2>
+<ul>
+<li><b>画像圧縮の有料プラン（まず無料で）：</b>3.2MBのPNGはWebP変換で-81.7%、TinyPNG無料枠でも表示64%削減でした。形式を変えるだけで足りる場面が多いです。詳しくは<a href="day54-free-image-compression.html">Day54</a>へ。</li>
+<li><b>日程調整ツールの有料化（無料枠の線引き確認が先）：</b>投票型と予約型で無料枠の上限が違います。人数と頻度が無料枠を超えてからで十分です。詳しくは<a href="day50-free-scheduling-tools.html">Day50</a>へ。</li>
+<li><b>AIのFAQ案をそのまま公開すること：</b>数字は正確でも、未決事項は「要確認」として残ります。公開前に人の目で未決を潰してください。詳しくは<a href="day52-ai-faq-draft.html">Day52</a>へ。</li>
+</ul>
+<h2>56本の振り返り</h2>
+<p>8週間で記事56本、楽天アフィリエイトリンクは25本（＋総集編での再利用）になりました。動画はテンプレート未完成のため、引き続き台本＋記事の先行です（Phase 0）。</p>
+<h2>判定</h2>
+<div class="verdict"><p><b>小物は「送料込みの総額」と「置き場所の寸法」で選ぶ。</b>本体価格の安さだけで決めると、送料とサイズ違いで損をします。買う前に、机の寸法とまとめ買いの相手を決めてください。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>試用レビューではありません：</b>手元に現物はなく、仕様は楽天商品ページの公開情報にもとづきます。</li>
+<li><b>価格は断定しません：</b>価格・レビューは各Dayの確認時点の表示です。購入時はリンク先でご確認ください。</li>
+<li><b>順位は編集部の判断：</b>売上や人気のランキングではありません。</li>
+<li><b>リンクの再利用：</b>Day43・45・47・49・51・53・55で発行済みのリンクと同じものです。新規発行はありません。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day42-best5-roundup-3.html" style="color:#0284c7;font-weight:700;text-decoration:none">ベスト5・第3弾</a> — Day29〜41の総集編</li>
+<li><a href="day28-best5-roundup-2.html" style="color:#0284c7;font-weight:700;text-decoration:none">ベスト5・第2弾</a></li>
+<li><a href="day14-best5-roundup.html" style="color:#0284c7;font-weight:700;text-decoration:none">ベスト5・第1弾</a></li>
+</ul></div>
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
