@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIに名簿の重複・表記ゆれをチェックさせる：15件で線引きは正確か実測｜ワークツール試し隊</title>
+<meta name="description" content="架空名簿15件に完全重複・表記ゆれ・要確認を仕掛けてChatGPT（ゲスト）とClaudeに指摘させ、正解と照合。削除候補の線引きは安全側、ただし境界の置き場所に差。">
+<style>
+:root{
+--bg:#f3f7fc; --surface:#ffffff; --line:#dcebf5;
+--ink:#17334d; --muted:#5d7285; --blue:#0284c7; --sky:#0ea5e9; --cyan:#06b6d4; --accent:#f97316; --green:#16a34a;
+--shadow:0 10px 30px rgba(2,132,199,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.9;
+font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);margin:0 -20px;padding:12px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.logo.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;
+background:linear-gradient(135deg,var(--sky),var(--cyan));color:#fff;font-weight:900;font-size:1.1rem;
+box-shadow:0 6px 16px rgba(14,165,233,.35)}
+.logo.sub{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;color:var(--muted);line-height:1.2}
+.logo a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.9rem;font-weight:700}
+nav a:hover{color:var(--blue)}
+nav a.yt{margin-left:20px;background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;border-radius:999px;
+padding:7px 16px;box-shadow:0 6px 16px rgba(220,38,38,.28)}
+nav a.yt:hover{color:#fff;opacity:.92}
+main{padding:36px 0}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#fff;
+background:linear-gradient(90deg,var(--sky),var(--cyan));border-radius:999px;padding:6px 14px;margin-bottom:18px;
+box-shadow:0 6px 14px rgba(14,165,233,.30)}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 10px;font-weight:900}
+.meta{font-size:.85rem;font-weight:700;color:#0284c7;margin-bottom:24px}
+.notice{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--sky);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:.92rem;margin:0 0 28px}
+.notice b{color:var(--ink)}
+h2{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:var(--ink);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:10px;height:24px;border-radius:6px;background:linear-gradient(180deg,var(--sky),var(--cyan))}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0 0 16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+td:first-child{white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th{background:#e0f2fe;color:#075985;font-weight:800}
+td.num{color:#0284c7;font-weight:800}
+.product-fig{margin:0 0 20px;background:linear-gradient(135deg,#e0f2fe,#ecfeff 60%,#fff7ed);
+border:1px solid var(--line);border-radius:18px;padding:24px 24px 16px;box-shadow:var(--shadow)}
+.product-fig svg{display:block;width:100%;height:auto}
+.product-fig figcaption{margin-top:12px;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:center}
+.afflink{display:inline-block;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;font-weight:800;border-radius:999px;padding:12px 24px;text-decoration:none;margin:6px 0 4px;box-shadow:0 10px 22px rgba(249,115,22,.35);font-size:.92rem}
+.afflink:hover{opacity:.92}
+.verdict{background:#f0fdf4;border:2px dashed #86efac;border-radius:16px;padding:20px 24px;margin:0 0 14px}
+.verdict b{color:var(--green)}
+ul{margin:0 0 14px;padding-left:22px;color:var(--muted)}
+li{margin-bottom:6px}
+li b{color:var(--ink)}
+.back{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.back a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:800;font-size:.9rem;background:#fff;border:2px solid #7dd3fc;border-radius:999px;padding:8px 18px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:560px){h1{font-size:1.5rem}nav a{margin-left:12px}.panel{padding:20px}.notice{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><a href="index.html"><span class="mark">W</span><span>ワークツール試し隊<span class="sub">ワークツールラボ</span></span></a></div>
+<nav><a href="index.html#reviews">検証記事</a><a href="index.html#pr">PR</a><a class="yt" href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">YouTube</a></nav></header>
+<main>
+<span class="badge">第61弾</span>
+<h1>AIに名簿の重複・表記ゆれをチェックさせる：15件で線引きは正確か実測</h1>
+<p class="meta">第61弾 / AIツール / 検証日：2026-12-24</p>
+<p class="notice"><b>開示：</b>この記事にアフィリエイトリンクはありません。架空データ15件を使った実測記録です（2026-12-24実施、ChatGPTゲスト利用・Claudeセッション内実行、新規ログインなし）。</p>
+
+<h2>結論</h2>
+<div class="panel"><p><b>結論：名簿の重複チェックはAIに任せられますが、「どこまで自動で消していいか」の線引きは人が先に決める必要があります。</b>架空名簿15件に完全重複1組・表記ゆれ1組・要確認2組を仕掛けたところ、ChatGPT（ゲスト利用）とClaudeのどちらも「そのまま統合してよい」のは同じ2組で、勝手に消してはいけない組を消す提案はしませんでした。違いは、漢字違い＋メール違いの1組を「表記ゆれ」に入れるか「要確認」に入れるか、という置き場所だけでした。</p></div>
+<h2>実測の条件</h2>
+<div class="panel"><p>2026-12-24に、架空の名簿15件（氏名＋メールアドレス、正解は事前に確定）を同じプロンプトでChatGPTゲスト利用（18:18 JSTごろ送信、約10秒で回答、ログインなし）とClaude（セッション内直接実行）に投げました。「(1)完全な重複 (2)同一人物と思われる表記ゆれ (3)判定できない要確認、の3つに分けて指摘。書かれていない情報を推測で補わない」と明示しています。仕掛けたのは、完全重複（田中健一が2件）、スペース有無の表記ゆれ（高橋 恵／高橋恵・同一メール）、漢字違い＋メール違い（渡辺直樹／渡邊直樹）、同名＋メール違い（佐藤美咲が2件・メール違い）の4組です。</p></div>
+<h2>結果を並べる</h2>
+<div class="tscroll"><table>
+<colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>項目</th><th>ChatGPT（ゲスト）</th><th>Claude</th></tr>
+<tr><td><b>完全な重複</b></td><td class="num">1組（田中健一の2件）</td><td class="num">1組（田中健一の2件）</td></tr>
+<tr><td><b>表記ゆれ</b></td><td>2組（高橋 恵／高橋恵、渡辺直樹／渡邊直樹）</td><td>1組（高橋 恵／高橋恵）</td></tr>
+<tr><td><b>要確認</b></td><td>1組（佐藤美咲の同名・メール違い）</td><td>2組（渡辺／渡邊、佐藤美咲の同名・メール違い）</td></tr>
+<tr><td><b>統合してよい提案</b></td><td>完全重複と高橋の2組のみ。渡辺／渡邊は表記ゆれに入れつつ「メールも異なるため確認推奨」と注記</td><td>完全重複と高橋の2組のみ。要確認2組は本人確認を推奨</td></tr>
+<tr><td><b>書き足し</b></td><td>なし（重複なし7件も正しく列挙）</td><td>なし</td></tr>
+</table></div>
+<p>正解は「表記ゆれ1組・要確認2組」だったので、Claudeが正解どおり、ChatGPTは渡辺／渡邊を表記ゆれ側に入れました。ただしChatGPTもその組は「確認推奨」と明記していて、統合候補には入れていません。つまり実害のある誤判定は両方ともゼロで、差は分類の置き場所だけです。</p>
+<h2>使うときの注意3つ</h2>
+<div class="panel">
+<p><b>1. 「消してよい条件」を先に決める。</b>今回はメールアドレスが同一の組だけが安全に統合できました。「メールが違えば、名前が似ていても要確認」とプロンプトに書いておくと、ChatGPTの置き場所の揺れも防げます。</p>
+<p><b>2. 同名は別人かもしれない。</b>佐藤美咲の2件はメールが違い、同一人物かどうかは名簿だけでは判定できません。AIに決めさせず、本人確認リストに回すのが正解です。</p>
+<p><b>3. 実名簿を入れる前に社内ルール確認。</b>今回は架空データです。実在の氏名・メールアドレスを外部AIに入れる場合は、個人情報の取り扱いルールを先に確認してください。</p>
+</div>
+<h2>判定</h2>
+<div class="verdict"><p><b>重複の洗い出しはAI、削除の最終判断は人。</b>15件規模では両AIとも安全側の線引きでした。件数が数百件になると見落とし率が変わる可能性があるため、大規模名簿での精度は今回測っていません。</p></div>
+<h2>注記</h2>
+<ul>
+<li><b>架空データでの実測です：</b>15件すべて検証用に作った氏名・メールアドレスで、実在の人物ではありません。</li>
+<li><b>アフィリエイトリンクはありません：</b>信頼構築回の検証記事です。</li>
+<li><b>新規ログイン・新規登録なし：</b>ChatGPTはゲスト利用、Claudeはセッション内実行です。</li>
+</ul>
+<div class="related" style="margin:36px 0 0;padding:22px 24px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px">
+<h3 style="margin:0 0 10px;font-size:1rem;font-weight:900;color:#075985">関連記事</h3>
+<ul style="margin:0;padding-left:20px;color:#5d7285">
+<li><a href="day59-ai-survey-classify.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIにアンケート自由記述を分類させる</a> — 正解を先に決める方式</li>
+<li><a href="day57-ai-invoice-check.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに請求明細のミス探し</a> — 検算役としてのAI</li>
+<li><a href="day16-ai-make-table.html" style="color:#0284c7;font-weight:700;text-decoration:none">AIに表を作らせる</a> — 表仕事の前段</li>
+</ul></div>
+
+<div class="back"><a href="index.html">&lt; ワークツール試し隊トップへ戻る</a></div>
+</main>
+<footer><p>© ワークツール試し隊 編集部 ｜ <a href="index.html#pr">広告について</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="https://www.youtube.com/@worktoollabo" target="_blank" rel="noopener">お問い合わせ（YouTube）</a></p></footer>
+</div>
+</body>
+</html>
